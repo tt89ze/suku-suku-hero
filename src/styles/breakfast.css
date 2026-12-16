@@ -1,0 +1,321 @@
+[data-scene^="breakfast"] {
+  --meal-grain: #ecbb6b; --meal-protein: #e38b78; --meal-vegetable: #75ad72;
+  --meal-fruit: #c992a9; --meal-sometimes: #aaa3b7; --meal-drink: #88bdcd;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+[data-scene^="breakfast"] .art { background-color: #ead5ab; }
+[data-scene^="breakfast"] .grain { --category: var(--meal-grain); }
+[data-scene^="breakfast"] .protein { --category: var(--meal-protein); }
+[data-scene^="breakfast"] .vegetable { --category: var(--meal-vegetable); }
+[data-scene^="breakfast"] .fruit { --category: var(--meal-fruit); }
+[data-scene^="breakfast"] .sometimes { --category: var(--meal-sometimes); }
+[data-scene^="breakfast"] .drink { --category: var(--meal-drink); }
+.meal-head, .meter-heading, .result-reward {
+  display: flex; align-items: center; justify-content: space-between; gap: 9px;
+}
+.toolbar-inner > .meal-header {
+  flex: 1 1 0; min-width: 0; margin: 0;
+  font-size: clamp(1rem, 3vw, 2.125rem); line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+#app[data-scene="breakfast"] .toolbar-inner { flex-wrap: nowrap; }
+.meal-head { margin-bottom: 10px; }
+.meal-head h1 {
+  font-size: clamp(1.8rem, 3.6vw, 3.25rem);
+  line-height: 1; letter-spacing: -.05em; text-wrap: balance;
+}
+.meal-full {
+  position: relative; align-self: center; flex: none;
+}
+.meal-stats { grid-area: stats; display: grid; gap: 6px; }
+.meal-energy {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px;
+  padding: 6px 9px; border-radius: 12px;
+  background: #e8f1db; border: 1px solid var(--line); font-weight: 750;
+}
+.meal-energy strong { grid-area: 1 / 2; font-variant-numeric: tabular-nums; }
+.meal-energy meter { grid-column: 1 / -1; display: block; width: 100%; height: .65rem; appearance: none; }
+.meal-energy meter::-webkit-meter-bar {
+  height: 100%; background: #fff9e9; border: 1px solid var(--line); border-radius: 999px;
+}
+.meal-energy meter::-webkit-meter-optimum-value { background: #4d936b; }
+.meal-energy.low { background: #fff0cf; border-color: #d9bd81; }
+.meal-energy.low meter::-webkit-meter-optimum-value { background: #b27838; }
+.bite-count {
+  justify-self: start;
+  padding: 6px 9px; border: 1px solid var(--line); border-radius: 12px;
+  background: #fff9e9; white-space: nowrap; font-size: .92rem; color: var(--muted);
+}
+.bite-count strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.bite-count.recovery-count { white-space: normal; }
+.food-tabs { grid-area: tabs; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.food-tab {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 2px;
+  padding: 4px; border: 1px solid var(--line); border-bottom: 4px solid var(--category);
+  background: #fffaf0; font-size: .92rem; font-weight: 800; border-radius: 10px;
+  white-space: nowrap;
+}
+.food-tab svg { width: 15px; height: 15px; color: var(--deep-green); }
+.food-tab { min-height: 44px; }
+@container (min-width: 660px) {
+  .food-tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+.food-tab[aria-pressed=true] {
+  background: #e6f0d7; border-color: #527650; border-bottom-color: var(--category);
+  box-shadow: inset 0 0 0 1px #527650;
+}
+.food-options {
+  grid-area: options;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(96px, 18%)), 1fr));
+  gap: 7px;
+}
+.food-tile {
+  display: grid; align-content: center; justify-items: center; min-width: 0;
+  min-height: 76px; padding: 4px 3px 6px; background: #f8f3e7;
+  border-color: #a57355; font-size: .91rem; font-weight: 800; line-height: 1.08; text-align: center;
+  overflow-wrap: normal; word-break: normal; box-shadow: 0 2px 0 #85543842;
+}
+.food-tile img { width: min(100%, 58px); height: 43px; object-fit: contain; }
+.food-tile.current-group { background: #fffae8; border-color: #795d43; box-shadow: inset 0 -3px var(--category); }
+.food-tile[aria-pressed=true] { background: #e5efce; border-color: #669567; box-shadow: inset 0 0 0 1px #669567; }
+.food-tile.suggested, .food-tab.suggested { box-shadow: inset 0 0 0 2px #5c9156; animation: food-suggest 2.35s ease-in-out infinite; }
+@keyframes food-suggest { 50% { background: #e4f1c5; } }
+@media (hover: hover) {
+  .food-tab:not([aria-disabled=true]):hover,
+  .food-tile:not([aria-disabled=true]):hover { border-color: #426548; }
+}
+.food-tile:not([aria-disabled=true]):active,
+.food-tab:not([aria-disabled=true]):active { box-shadow: none; }
+.food-tile[aria-disabled=true], .food-tab[aria-disabled=true] { cursor: default; }
+.food-tile[aria-disabled=true]:hover, .food-tab[aria-disabled=true]:hover { transform: none; }
+.food-placeholder { display: inline-block; width: 42px; height: 33px; border-radius: 45%; background: #f1dfae; border: 2px solid #bfa370; }
+.meal-meter { background: #f5f8ea; border: 1px solid var(--line); padding: 8px 9px; border-radius: 13px; margin-top: 10px; }
+.meter-heading { margin-bottom: 5px; }
+.meter-heading span { font-size: .8rem; color: var(--muted); }
+.portion-bar { min-height: 9px; border-radius: 999px; overflow: hidden; display: flex; background: #e1ebd8; }
+.portion-bar span { min-width: 0; flex-basis: 0; background: var(--category); }
+.portion-key { list-style: none; display: flex; flex-wrap: wrap; gap: 5px 9px; padding: 0; margin: 6px 0 0; font-size: .81rem; }
+.portion-key li { display: flex; align-items: center; gap: 4px; }
+.portion-key li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--category); border: 1px solid #4e58466c; }
+.portion-key b { font-variant-numeric: tabular-nums; }
+.meal-layout {
+  flex: 1;
+  display: grid;
+  grid-template: "caption hero" auto "family hero" minmax(112px, 1fr) "play hero" auto /
+    minmax(0, 1.45fr) minmax(0, 1fr);
+  column-gap: clamp(10px, 2.4vw, 36px);
+}
+.meal-caption { grid-area: caption; min-block-size: 86px; }
+.meal-caption .scene-dialogue {
+  position: static;
+  margin: 0 auto;
+  width: fit-content;
+  max-width: min(100%, 40rem);
+  overflow-wrap: anywhere;
+  font-size: clamp(.82rem, 1.34vw, 1.12rem);
+}
+.meal-family { grid-area: family; }
+.meal-play { grid-area: play; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.meal-hero {
+  grid-area: hero;
+  container-type: size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(5px, 1.5svh, 16px);
+  margin: 0;
+  pointer-events: none;
+}
+.meal-hero figcaption {
+  color: var(--ink);
+  background: #fff9e8dc;
+  border: 1px solid #b9cda3;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-weight: 800;
+  font-size: clamp(.8rem, 1.5vw, 1.2rem);
+}
+.meal-hero > svg {
+  display: block;
+  width: min(92cqw, calc(84cqh * 200 / 289));
+  height: auto;
+}
+.meal-hero.sleepy .hero-eyes { animation: none; transform: scaleY(.35); }
+.meal-hero.sleepy .hero-mouth { transform-box: fill-box; transform-origin: center; transform: scaleY(.48); }
+@media (prefers-reduced-motion: no-preference) {
+  .meal-hero:not(.sleepy) > svg { animation: breakfast-hero-idle 4s ease-in-out infinite; }
+  .meal-hero:not(.sleepy) .hero-wave {
+    transform-box: fill-box;
+    transform-origin: 14% 75%;
+    animation: room-wave 7s ease-in-out infinite;
+  }
+  @keyframes breakfast-hero-idle { 50% { translate: 0 -3px; } }
+}
+.meal-artwork {
+  container-type: inline-size;
+  position: relative; isolation: isolate; display: grid; align-items: start;
+  grid-template: "tabs stats" "options place" "meter meter" / minmax(0, 1fr) minmax(150px, .46fr);
+  gap: clamp(8px, 1.2vw, 18px); padding: clamp(9px, 1.2vw, 20px);
+  padding-bottom: clamp(23px, 4vw, 62px);
+  border: 3px solid #79523c; border-bottom: 10px solid #9b613f;
+  border-radius: clamp(17px, 3.4vw, 48px); box-shadow: 0 5px 0 #79523c;
+  background: repeating-linear-gradient(172deg, transparent 0 27px, #99603c17 28px 29px, transparent 30px 54px),
+    linear-gradient(#f9d4a0, #e9af7b);
+}
+.meal-artwork > :is(.food-tabs, .food-options, .meal-stats, .meal-place, .meal-meter) { position: relative; z-index: 1; }
+.meal-artwork > .meal-meter { grid-area: meter; width: min(100%, 540px); margin: 0; justify-self: center; }
+.meal-place { grid-area: place; align-self: center; min-width: 0; display: grid; justify-items: center; gap: 7px; }
+.meal-serving { display: grid; width: min(100%, 280px); gap: 8px; }
+.meal-place-plate { position: relative; display: grid; place-items: center; width: 100%; }
+.meal-place-status { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 5px; width: 100%; }
+.meal-hero.eating .hero-mouth {
+  transform-box: fill-box; transform-origin: center;
+  animation: breakfast-chew .18s infinite alternate;
+}
+@keyframes breakfast-chew { to { transform: scale(.75, .27); } }
+.eat-plate {
+  position: relative;
+  display: grid; place-items: center; padding: 0;
+  width: min(78%, 162px); min-height: 64px; aspect-ratio: 120 / 92;
+  background: transparent; border-color: transparent; border-radius: 50%;
+  pointer-events: auto;
+}
+.eat-plate > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.eat-plate[aria-disabled=true] { cursor: default; transform: none; }
+.eat-plate[aria-disabled=false] { filter: drop-shadow(0 0 7px #ffef91); }
+.eat-plate[aria-disabled=false]:hover { filter: drop-shadow(0 0 9px #fff0a4); }
+.eat-plate:focus-visible { outline: 3px solid #205540; }
+.food-on-plate { z-index: 1; width: 51%; aspect-ratio: 1.3; }
+.food-on-plate img { width: 100%; height: 100%; object-fit: contain; }
+.eating .food-on-plate { visibility: hidden; }
+.plate-status {
+  flex: 1 1 105px;
+  min-height: 30px; padding: 5px 9px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 3px 7px;
+  text-align: center; background: #fff9e8; border-radius: 12px; border: 1px solid #a8906b; color: #3a4e41;
+  font-size: clamp(.8rem, 1.35vw, 1rem); line-height: 1.15;
+}
+.meal-place:has(.eat-plate[aria-disabled=false]) .plate-status {
+  background: #eef5dc; border-color: #66855e;
+}
+.eaten-marker {
+  flex: none; display: flex; align-items: center; gap: 3px;
+  padding: 5px 7px; border-radius: 99px; background: #eff2d5; border: 1px solid #849b70; font-weight: 800;
+}
+.eaten-marker svg { width: 17px; height: 17px; }
+.food-flight {
+  position: fixed; z-index: 9; top: 0; left: 0; pointer-events: none;
+  width: 97px; height: 100px;
+}
+.food-flight svg { position: absolute; left: 18px; top: 22px; width: 76px; }
+.food-flight img { position: absolute; left: 10px; top: 0; width: 59px; }
+.meal-rating, .result-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.meal-rating svg { width: 37px; height: 37px; fill: #f0efe3; stroke: #896d42; }
+.meal-rating .filled svg { fill: #f6c760; }
+.meal-rating strong { margin-left: 3px; }
+.meal-feedback { margin-top: 6px; color: var(--muted); line-height: 1.4; }
+.result-reward { margin-top: 12px; padding: 9px 11px; background: #fff0c5; border: 1px solid #ddc17c; border-radius: 12px; }
+.score-note { margin-top: 9px; color: var(--muted); font-size: .84rem; line-height: 1.3; }
+.result-actions { margin-top: 12px; }
+.result-actions button { min-height: 48px; }
+.result-actions .primary { margin-inline-start: auto; font-size: 1rem; }
+.result-header, .result-summary {
+  padding: clamp(10px, 1.5vw, 19px); border: 1px solid #d5bd89;
+  border-radius: 18px; background: #fff8e3f2; box-shadow: 0 3px 0 #946a4830;
+}
+.result-summary .meal-meter { margin-top: 0; }
+.result-artwork {
+  position: relative; display: grid; gap: 5px; text-align: center; isolation: isolate;
+}
+.result-artwork h2 { background: #fff5d8; border-radius: 12px; border: 1px solid #d5bd89; padding: 5px 12px; font-size: 1.1rem; }
+.result-artwork p { background: #fff5d8; border-radius: 10px; padding: 5px 10px; }
+.result-plate { position: relative; width: min(90%, 330px); aspect-ratio: 120/92; }
+.result-plate > img { width: 100%; height: 100%; }
+.meal-contents {
+  position: absolute; inset: 24% 20% 22%; display: flex; flex-wrap: wrap; gap: 1px;
+  justify-content: center; align-content: center;
+}
+.meal-contents img { width: 23%; height: 28%; object-fit: contain; }
+.result-food-list {
+  list-style: none; margin: 5px 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; justify-content: center;
+}
+.result-food-list li { padding: 2px 7px; border-radius: 10px; background: #fff6d9; border: 1px solid #d5bd89; font-size: .83rem; }
+@media (max-width: 840px) and (orientation: portrait) {
+  .meal-layout {
+    grid-template: "caption caption" auto "family hero" auto "play play" auto /
+      minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .meal-caption { min-block-size: 68px; }
+  .meal-hero { height: clamp(180px, 28svh, 312px); }
+  .meal-hero > svg { width: min(92cqw, calc(78cqh * 200 / 289)); }
+  .meal-head h1 { font-size: clamp(1.6rem, 5.8vw, 2.4rem); }
+  .result-plate { width: min(70%, 255px); max-height: 74%; }
+}
+@media (max-width: 690px) {
+  .meal-artwork {
+    grid-template: "tabs stats" "place place" "options options" "meter meter" / minmax(0, 1fr) minmax(104px, .5fr);
+  }
+  .food-tabs { gap: 4px; }
+  .food-tab { font-size: .8rem; }
+  .meal-place { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); align-items: center; }
+  .meal-place .eat-plate { width: min(78%, 124px); }
+  .food-options { gap: 4px; }
+  .food-tile { min-height: 57px; font-size: .76rem; }
+  .food-tile img { height: 28px; }
+  .meal-head { margin-bottom: 6px; }
+  .meal-energy { font-size: .89rem; padding: 4px 6px; }
+  .meal-meter { margin-top: 7px; }
+  .result-plate { width: min(64%, 179px); }
+  .result-actions { display: grid; grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr); gap: 5px; }
+  .result-actions .primary { margin-inline-start: 0; }
+  .result-actions button { padding-inline: 8px; font-size: .9rem; line-height: 1.15; gap: 5px; }
+  .result-actions svg { width: 18px; height: 18px; }
+}
+@media (min-width: 900px) and (max-width: 1120px) and (orientation: landscape) {
+  .meal-artwork { padding-inline: 10px; }
+  .food-tile { min-height: 66px; }
+  .food-tile img { height: 34px; }
+  .meal-place .eat-plate { width: min(78%, 142px); }
+}
+@media (min-width: 700px) and (max-height: 490px) and (orientation: landscape) {
+  .meal-layout {
+    grid-template: "caption caption hero" auto "family finish hero" minmax(96px, 1fr) "play play hero" auto /
+      minmax(0, 1.2fr) minmax(0, .6fr) minmax(0, 1fr);
+    column-gap: 10px;
+  }
+  .meal-caption { min-block-size: 72px; }
+  .meal-caption .scene-dialogue { padding: 5px 8px; }
+  .meal-hero { align-self: start; height: calc(var(--game-height) - 12px); }
+  .meal-play { display: contents; }
+  .meal-full {
+    grid-area: finish;
+    justify-self: center;
+    min-height: 44px;
+    max-width: 100%;
+    padding: 6px 8px;
+    font-size: .86rem;
+    line-height: 1.15;
+  }
+  .meal-artwork { grid-area: play; grid-template-columns: minmax(0, 1fr) minmax(136px, .42fr); gap: 8px; }
+  .meal-head { margin-bottom: 4px; }
+  .meal-head h1 { font-size: clamp(1.48rem, 7vh, 2rem); }
+  .meal-energy { padding: 3px 7px; font-size: .82rem; }
+  .food-tab { font-size: .79rem; }
+  .food-options { gap: 4px; }
+  .food-tile { min-height: 46px; padding: 2px; font-size: .72rem; }
+  .food-tile img { height: 29px; }
+  .meal-meter { margin-top: 5px; padding: 4px 6px; }
+  .meter-heading { margin-bottom: 3px; font-size: .86rem; }
+  .portion-key { margin-top: 3px; gap: 3px 7px; font-size: .75rem; }
+  .meal-rating svg { width: 25px; height: 25px; }
+  .meal-feedback { margin-top: 3px; font-size: .85rem; }
+  .result-reward { margin-top: 4px; padding: 4px 6px; font-size: .85rem; }
+  .score-note, .result-actions { margin-top: 5px; }
+  .score-note { font-size: .74rem; }
+  .result-actions button { min-height: 44px; }
+  .result-artwork h2 { font-size: .92rem; padding: 3px 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .food-tile.suggested, .food-tab.suggested, .meal-hero.eating .hero-mouth { animation: none; }
+}

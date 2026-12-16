@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 210" preserveAspectRatio="none">
+  <style>.left,.right{transform-box:fill-box;transform-origin:50% 0;animation:sway 7s ease-in-out infinite alternate}.right{animation-delay:-3.5s}@keyframes sway{to{transform:skewX(2.5deg)}}@media(prefers-reduced-motion:reduce){.left,.right{animation:none}}</style>
+  <g stroke="#76584d" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 13h196" stroke-width="6"/><circle cx="10" cy="13" r="5" fill="#f7c87e"/><circle cx="210" cy="13" r="5" fill="#f7c87e"/>
+    <g class="left"><path d="M20 16q25-8 46 0Q70 100 43 136l10 55q-21 11-42 4l11-64Q13 91 20 16Z" fill="#efaba0"/><path d="M31 22q-6 60 5 108m17-109q4 62-11 99" fill="none" stroke="#d48b85"/><path d="M24 126q10 8 24 1l-4 10q-11 6-22 0z" fill="#f6d597"/></g>
+    <g class="right"><path d="M155 16q21-8 46 0 7 75-2 115l11 64q-21 7-42-4l10-55Q151 100 155 16Z" fill="#efaba0"/><path d="M190 22q6 60-5 108m-17-109q-4 62 11 99" fill="none" stroke="#d48b85"/><path d="M197 126q-10 8-24 1l4 10q11 6 22 0Z" fill="#f6d597"/></g>
+  </g>
+</svg>

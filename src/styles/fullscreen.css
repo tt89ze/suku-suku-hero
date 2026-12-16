@@ -1,0 +1,191 @@
+/* The game takes the viewport. Individual controls and illustration layers keep their own layout. */
+body:has(.stage[data-scene-id^="S"]:not([data-scene="title"])) { padding-bottom: 0; }
+
+#app:has(.stage[data-scene-id^="S"]:not([data-scene="title"])) {
+  --game-toolbar: 76px;
+  --game-top: calc(var(--game-toolbar) + env(safe-area-inset-top));
+  --game-left: max(16px, env(safe-area-inset-left));
+  --game-right: max(16px, env(safe-area-inset-right));
+  --game-bottom: max(10px, env(safe-area-inset-bottom));
+  --game-height: calc(100dvh - var(--game-top));
+  position: relative;
+  padding: 0;
+}
+
+#app:has(.stage[data-scene-id^="S"]:not([data-scene="title"])) .toolbar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 8;
+  background: transparent;
+  border: 0;
+  pointer-events: none;
+}
+
+#app:has(.stage[data-scene-id^="S"]:not([data-scene="title"])) .toolbar-inner {
+  width: 100%;
+  min-height: var(--game-toolbar);
+  padding-inline: var(--game-left) var(--game-right);
+}
+
+#app:has(.stage[data-scene-id^="S"]:not([data-scene="title"])) .toolbar button { pointer-events: auto; }
+#app[data-scene="morning"] .brand { background: #fff9e7; }
+
+#app:has(.stage[data-scene-id^="S"]:not([data-scene="title"])) .frame {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+}
+
+.stage[data-scene-id^="S"]:not([data-scene="title"]) {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: var(--game-top) 0 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  gap: 0;
+}
+
+.stage[data-scene-id^="S"]:not([data-scene="title"]) .art { border-radius: 0; }
+
+.stage:is([data-scene="breakfast"], [data-scene="breakfast-result"]) {
+  position: relative; isolation: isolate; overflow: hidden;
+}
+.stage:is([data-scene="breakfast"], [data-scene="breakfast-result"]) .art {
+  position: absolute; inset: 0; min-height: 0;
+}
+.stage:is([data-scene="breakfast"], [data-scene="breakfast-result"]) .copy {
+  position: relative; z-index: 4; align-self: stretch; justify-self: center;
+  display: flex; flex-direction: column; gap: clamp(6px, 1.2vw, 16px);
+  width: min(100%, 1280px);
+  padding: 5px var(--game-right) calc(var(--game-bottom) + 8px) var(--game-left);
+}
+.stage[data-scene="breakfast"] .copy { width: min(100%, 1700px); }
+.stage[data-scene="breakfast-result"] .copy {
+  width: min(100%, 950px); justify-content: center;
+}
+@media (max-height: 490px) and (min-width: 700px) {
+  .stage[data-scene="breakfast-result"] .copy {
+    display: grid; grid-template-areas: "heading comparison" "summary comparison";
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: center;
+  }
+  .stage[data-scene="breakfast-result"] .result-header { grid-area: heading; }
+  .stage[data-scene="breakfast-result"] .result-artwork { grid-area: comparison; align-content: center; }
+  .stage[data-scene="breakfast-result"] .result-summary { grid-area: summary; }
+}
+
+.stage[data-scene-id="S6"] .art, .stage[data-scene-id="S7"] .art { box-shadow: none; }
+
+.stage[data-scene-id^="S"][data-scene="morning"] { padding: 0; }
+.stage[data-scene-id^="S"][data-scene="morning"] .art { height: 100dvh; min-height: 0; grid-area: 1 / 1; }
+.stage[data-scene-id^="S"][data-scene="morning"] .copy {
+  margin: var(--game-top) 0 0 var(--game-left);
+  padding: 0;
+}
+.stage[data-scene-id="S3"] .scene-dialogue { top: max(var(--game-top), 8%); }
+
+.title-caption .scene-dialogue,
+.creator-caption .scene-dialogue {
+  position: static;
+  max-width: min(100%, 28rem);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.title-caption .scene-dialogue { margin: 8px auto 0; }
+.stage[data-scene="title"] .title-caption + .title-actions { margin-top: clamp(10px, 3vh, 30px); }
+.creator-caption { min-width: 0; }
+.creator-caption .scene-dialogue { width: fit-content; max-width: min(100%, 28rem); }
+.scene-heading .creator-caption { flex: 0 1 28rem; }
+.scene-heading .creator-caption .scene-dialogue { font-size: .875rem; }
+
+.stage[data-scene="creator"][data-scene-id="S1"] {
+  --studio-gap: 16px;
+  --studio-height: clamp(370px, 53dvh, 540px);
+  --studio-width: calc((100% - var(--game-left) - var(--game-right) - 2 * var(--studio-gap)) / 2.9 * 1.3);
+  grid-template: auto / minmax(0, 1fr);
+  padding-inline: var(--game-left) var(--game-right);
+  padding-bottom: var(--game-bottom);
+}
+.stage[data-scene-id="S1"] .copy { grid-area: 1 / 1; align-self: start; min-width: 0; }
+.stage[data-scene-id="S1"][data-creator-step="choose"] .copy { align-self: center; }
+.stage[data-scene-id="S1"][data-creator-step="edit"] .editor { gap: var(--studio-gap); min-height: var(--studio-height); }
+.stage[data-scene-id="S1"][data-creator-step="edit"] .art {
+  grid-area: auto;
+  left: calc(var(--game-left) + var(--studio-gap) + var(--studio-width) / 2);
+  top: calc(var(--game-top) + 64px + 16px);
+  width: var(--studio-width);
+  height: var(--studio-height);
+}
+.stage[data-scene-id="S1"] .scene-heading { margin-bottom: 0; }
+.stage[data-scene-id="S1"] .hero { width: min(67%, 27dvh, 240px); }
+@media (prefers-reduced-motion: no-preference) {
+  .stage[data-scene-id="S1"] .hero > svg { animation: creator-idle 4s ease-in-out infinite; }
+  @keyframes creator-idle { 50% { transform: translateY(2px); } }
+}
+.stage[data-scene-id="S1"] .creator-names .choices { gap: 16px; }
+.stage[data-scene-id="S1"] .creator-names .choice { min-width: 64px; min-height: 64px; }
+.creator-option-group + .creator-option-group { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; }
+.creator-option-group h3 { font-size: .9rem; margin: 0 0 7px; }
+.legacy-extra { font-size: .9rem; margin: 0 0 8px; }
+
+@media (max-width: 690px) and (orientation: portrait) {
+  #app:has(.stage[data-scene-id^="S"]:not([data-scene="title"])) {
+    --game-toolbar: 64px;
+    --game-left: max(12px, env(safe-area-inset-left));
+    --game-right: max(12px, env(safe-area-inset-right));
+  }
+  .stage[data-scene-id="S1"] .copy { gap: 8px; }
+  .stage[data-scene-id="S1"] .scene-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    min-height: 56px;
+  }
+  .stage[data-scene-id="S1"] .scene-heading button { min-height: 50px; }
+  .stage[data-scene-id="S1"] .scene-heading .creator-caption { order: 1; grid-column: 1 / -1; min-height: 70px; }
+  .stage[data-scene-id="S1"][data-creator-step="edit"] .editor { padding-top: 174px; gap: 8px; }
+  .stage[data-scene-id="S1"][data-creator-step="edit"] .art { top: calc(var(--game-top) + 146px); left: 0; width: 100%; height: 170px; }
+  .stage[data-scene-id="S1"] .hero { width: min(34%, 80px); }
+  .stage[data-scene-id="S1"] .choice { min-height: 44px; }
+  .stage[data-scene-id="S1"] .choice-box .choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stage[data-scene-id="S1"] .choice-box :is([data-creator-group="hair"], [data-creator-group$="Color"]) .choices {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .stage[data-scene-id="S1"] .choice-box .choice { padding-inline: 4px; }
+  .stage[data-scene-id="S1"] .creator-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .stage[data-scene-id="S1"] .creator-actions > button { justify-self: end; }
+  .stage[data-scene-id="S1"] .creator-names .choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+    width: 100%;
+  }
+  .stage[data-scene-id="S3"] .scene-dialogue { top: calc(var(--game-top) + 135px); }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  #app:has(.stage[data-scene-id^="S"]:not([data-scene="title"])) {
+    --game-toolbar: 58px;
+    --game-left: max(10px, env(safe-area-inset-left));
+    --game-right: max(10px, env(safe-area-inset-right));
+  }
+  .stage[data-scene="creator"][data-scene-id="S1"] { --studio-gap: 10px; --studio-height: 188px; --studio-width: calc((100% - var(--game-left) - var(--game-right) - 20px) / 3); }
+  .stage[data-scene-id="S1"][data-creator-step="choose"] .hero-type > svg {
+    height: min(36svh, max(80px, calc(100svh - 306px)));
+  }
+  .stage[data-scene-id="S1"][data-creator-step="edit"] .copy { gap: 5px; }
+  .stage[data-scene-id="S1"][data-creator-step="edit"] .scene-heading { gap: 8px; }
+  .stage[data-scene-id="S1"] .scene-heading .creator-caption .scene-dialogue { padding: 4px 8px; line-height: 1.2; }
+  .stage[data-scene-id="S1"][data-creator-step="edit"] .art { left: calc(var(--game-left) + 10px + var(--studio-width) * .9); top: calc(var(--game-top) + 64px); }
+  .stage[data-scene-id="S1"] .hero { width: min(42%, 24dvh); }
+  .stage[data-scene-id="S1"] .choice-box {
+    max-height: var(--studio-height);
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+  }
+  .stage[data-scene-id="S4"] .copy { max-width: min(38%, 230px); }
+}

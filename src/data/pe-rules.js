@@ -1,0 +1,18 @@
+export const peRules = Object.freeze({
+  duration: 30_000,
+  countdown: 5_000,
+  cycle: 1_800,
+  ground: 900,
+  tolerance: 300,
+  jumpDuration: 440,
+  missDuration: 370,
+  jumpScore: 1,
+  recovery: 10,
+  energyMin: 0,
+  energyMax: 100,
+  fallbackEnergy: 100,
+  practiceCycles: 3,
+  checkpoint: 1_000,
+  bonus: 10,
+  rewards: [[10, 20], [6, 15], [3, 10], [0, 5]],
+});

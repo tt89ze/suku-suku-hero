@@ -1,0 +1,208 @@
+.stage[data-scene="reward"] {
+  --reward-dock: calc(66px + var(--game-bottom));
+  position: relative;
+  isolation: isolate;
+  grid-template-columns: minmax(0, 1fr);
+  background: #e7efd0;
+}
+.stage[data-scene="reward"] .copy {
+  position: relative; z-index: 4; align-self: stretch;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 0; pointer-events: none;
+}
+.stage[data-scene="reward"] .art {
+  position: absolute; inset: 0 0 var(--reward-dock);
+  grid-area: auto; height: auto; min-height: 0;
+}
+.reward-sidebar {
+  align-self: end; width: min(100% - var(--game-left) - var(--game-right), 410px);
+  max-height: min(50dvh, calc(var(--game-height) - var(--reward-dock) - 8px));
+  min-height: 0; margin: 0 var(--game-right) 8px 0; padding: 10px;
+  overflow: auto; overscroll-behavior: contain; pointer-events: auto;
+  border: 1px solid var(--line); border-radius: 16px; background: #fffdf3f5;
+}
+.stage[data-scene="reward"] .scene-dialogue { top: var(--game-top); left: var(--game-left); right: auto; max-width: 32%; }
+.stage[data-scene="reward"] .reward-caption .scene-dialogue {
+  position: static;
+  width: auto;
+  max-width: 100%;
+  margin-block: 0 6px;
+  padding: 4px 8px;
+  font-size: .85rem;
+  overflow-wrap: anywhere;
+}
+.reward-dialog { pointer-events: auto; }
+.reward-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 13px; margin-bottom: 10px; }
+.reward-heading h1 { font-size: clamp(1.7rem, 3.25vw, 3.2rem); letter-spacing: -.047em; line-height: 1.05; }
+.reward-balance {
+  display: inline-flex; gap: 6px; align-items: center; min-height: 40px; padding: 4px 10px;
+  border: 1px solid #e2bb70; border-radius: 14px; background: #fff1b9; color: #634714;
+  font-size: .88rem; font-weight: 800; white-space: nowrap;
+}
+.reward-balance strong { font-size: 1.18rem; font-variant-numeric: tabular-nums; }
+.reward-balance svg, .reward-price svg, .reward-sparkle svg { fill: #ffcc61; stroke: #875d20; width: 18px; height: 18px; }
+.reward-originals, .reward-arrows, .reward-edit-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.reward-nav {
+  position: relative;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch; flex: 0 0 var(--reward-dock); gap: clamp(5px, 1vw, 14px);
+  padding: 6px var(--game-right) var(--game-bottom) var(--game-left);
+  background: #274b42; border-top: 2px solid #163b32; box-shadow: 0 -4px 16px #173b302b;
+  pointer-events: auto;
+}
+.reward-nav .quiet, .reward-edit-actions button { display: inline-flex; justify-content: center; align-items: center; gap: 5px; }
+.reward-nav .quiet {
+  min-width: 0; min-height: 44px; padding: 4px 3px; gap: clamp(3px, .9vw, 10px);
+  border: 2px solid var(--tab-edge); border-radius: 14px;
+  background: var(--tab-fill); color: #172f2a; box-shadow: inset 0 -3px 0 var(--tab-edge);
+  font-size: clamp(.77rem, 1.3vw, 1rem); font-weight: 800; line-height: 1.12;
+}
+.reward-nav button[data-reward-id="room"] { --tab-fill: #a4ce92; --tab-edge: #78a570; }
+.reward-nav button[data-reward-id="shop"] { --tab-fill: #f1c675; --tab-edge: #c79247; }
+.reward-nav button[data-reward-id="inventory"] { --tab-fill: #9dcbd8; --tab-edge: #72a6b4; }
+.reward-nav button[data-reward-id="wardrobe"] { --tab-fill: #d3bde7; --tab-edge: #aa8dc6; }
+.reward-nav .quiet svg { width: 23px; height: 23px; padding: 3px; border-radius: 50%; background: var(--tab-edge); }
+.reward-nav button[aria-pressed="true"] { border-color: #ffdb85; box-shadow: inset 0 0 0 2px #274b42, 0 2px 0 #142e27; }
+.reward-nav button:focus-visible { outline-color: #ffdb85; outline-offset: 1px; }
+.reward-replay { position: absolute; right: var(--game-right); bottom: calc(100% + 13px); }
+.reward-originals button[aria-pressed="true"] { background: #d8eedf; border-color: #60987e; color: #1b543f; }
+.reward-content { display: flex; flex-direction: column; flex: 1; min-height: 0; border: 1px solid var(--line); border-radius: 15px; background: #f5f7e9; padding: 9px; }
+.reward-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 1px 7px; }
+.reward-tools h2, .reward-edit-panel h2 { font-size: 1.08rem; line-height: 1.2; }
+.reward-filter > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.reward-filter select { max-width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; padding: 3px 8px; font: inherit; color: var(--ink); background: #fffdf5; }
+.reward-filter select:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+.reward-list {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start;
+  gap: 8px; overflow: auto; overscroll-behavior-y: contain; scrollbar-color: #85a98a #e9efe0;
+  max-height: clamp(140px, calc(59svh - 225px), 325px); padding: 3px; border-radius: 10px;
+}
+.reward-card { min-width: 0; display: grid; grid-template-columns: clamp(48px, 4vw, 56px) minmax(0, 1fr); align-items: start; gap: 7px; border: 1px solid #ccd9bd; border-radius: 12px; background: #fffdf4; padding: 6px; }
+.reward-item-picture, .reward-character-preview {
+  --item-fill: 86%;
+  --item-tint: #f6ead2;
+  background: var(--item-tint);
+  border: 1px solid #3956471a;
+}
+[data-item-category="accessory"] { --item-fill: 76%; --item-tint: #eee7f5; }
+[data-item-category="hat"] { --item-tint: #f3e9d3; }
+[data-item-category="outfit"] { --item-fill: 92%; --item-tint: #e3efd7; }
+[data-item-category="plant"] { --item-tint: #e3efd7; }
+[data-item-category="pet"] { --item-fill: 92%; --item-tint: #eee7f5; }
+.reward-item-picture { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; }
+.reward-item-picture :is(img, svg) { display: block; width: var(--item-fill); height: var(--item-fill); min-width: 0; min-height: 0; object-fit: contain; }
+.reward-thumbnail { aspect-ratio: 1; border-radius: 9px; }
+.reward-card-detail { display: grid; gap: 4px; min-width: 0; }
+.reward-card h3 { margin: 0; font-size: .91rem; line-height: 1.14; overflow-wrap: anywhere; }
+.reward-state, .reward-price { font-size: .81rem; line-height: 1.18; color: #395647; }
+.reward-price { display: flex; align-items: center; gap: 4px; color: #634714; font-weight: 800; }
+.reward-card button { min-width: 0; padding: 4px; border-radius: 8px; font-size: .85rem; line-height: 1.1; }
+.reward-empty { grid-column: 1 / -1; color: #3b5c4e; padding: 13px 7px; line-height: 1.4; }
+.reward-originals button { padding: 4px 8px; font-size: .86rem; }
+.reward-room-tip, .reward-wardrobe-tip, .reward-edit-panel p { font-size: .89rem; color: #3b5c4e; line-height: 1.35; margin: 7px 0; }
+.reward-edit-heading { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 8px; }
+.reward-edit-actions { margin-top: 8px; }
+.reward-arrows button { min-width: 44px; padding: 5px; }
+.reward-notice { color: #376449; font-size: .9rem; line-height: 1.25; min-height: 1.25em; margin: 3px 2px; }
+.reward-notice:empty { position: absolute; margin: 0; width: 1px; height: 1px; min-height: 0; overflow: hidden; }
+.reward-edit-actions button { min-height: 44px; padding: 6px 12px; font-size: .94rem; }
+.reward-dialog { width: min(440px, calc(100vw - 26px)); max-height: calc(100svh - 20px); overflow: auto; overflow-wrap: anywhere; }
+.reward-dialog p { margin-block: 8px; line-height: 1.35; }
+.reward-dialog-art { margin-bottom: 10px; border-radius: 12px; }
+.reward-dialog-art.reward-item-picture { height: clamp(96px, 18svh, 138px); padding: 6px; }
+.reward-dialog-art img { max-width: 126px; }
+.reward-dialog-art[data-item-art="poster"] img { max-width: 92px; }
+.reward-dialog-art[data-item-art="rug"] img { max-width: 142px; }
+.reward-character-preview {
+  display: grid; place-items: center; padding: 8px;
+}
+.reward-character-preview > svg { display: block; width: auto; max-width: 100%; height: clamp(90px, 18svh, 142px); }
+.reward-dialog .dialog-actions { margin-top: 10px; }
+.reward-dialog .primary { min-height: 48px; }
+
+.reward-field {
+  position: absolute; inset: 0; container-type: size; pointer-events: auto;
+  overflow: hidden; isolation: isolate; background: #e7efd0; user-select: none;
+}
+.reward-wallpaper, .reward-wallpaper img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.reward-curtains { position: absolute; left: 8.3%; top: 6.6%; width: 27.5%; height: 39%; pointer-events: none; }
+.reward-curtains img { width: 100%; height: 100%; }
+.reward-sunbeam { position: absolute; width: 42%; height: 56%; top: 25%; left: 9%; pointer-events: none;
+  background: linear-gradient(125deg, #fff1a79f, #fff1a717); clip-path: polygon(18% 0, 40% 0, 100% 100%, 70% 100%);
+  animation: room-sunbeam 7s ease-in-out infinite alternate; }
+.reward-hero { position: absolute; bottom: 10%; left: 50%; translate: -50% 0; width: min(22%, 24cqh); z-index: 4; pointer-events: none; }
+.reward-hero svg { display: block; width: 100%; }
+.reward-hero .hero-wave { transform-box: fill-box; transform-origin: 14% 75%; animation: room-wave 7s ease-in-out infinite; }
+.reward-piece, .reward-pet {
+  position: absolute; display: grid; place-items: center; min-height: 44px; min-width: 44px; aspect-ratio: 1;
+  padding: 0; border: 0; background: transparent; z-index: 3; -webkit-user-select: none;
+}
+.reward-piece { left: var(--x); top: var(--y); translate: -50% -50%; width: 12%; touch-action: none; cursor: grab; }
+.reward-piece:active { cursor: grabbing; }
+.reward-piece img, .reward-pet img { width: 100%; pointer-events: none; }
+.reward-piece.piece-rug { width: 30%; aspect-ratio: 2.4; z-index: 1; }
+.reward-piece.piece-rug img { position: absolute; height: 100%; }
+.reward-piece.piece-poster { width: 13%; z-index: 1; }
+.reward-piece.piece-potted-plant, .reward-piece.piece-sunflower { width: 10.5%; }
+.reward-piece.moving { opacity: .22; }
+.reward-ghost { z-index: 7 !important; pointer-events: none; outline: 2px dashed #28704f; border-radius: 12px; background: #fffefa55; opacity: .9; }
+.reward-ghost.invalid { outline-color: #a56b30; background: #fff4d7b0; }
+.reward-zones { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.reward-zones i { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: max(8px, var(--h));
+  outline: 2px dashed #467a62; background: #ffffdc5c; border-radius: 8px; }
+.reward-field.editing { cursor: crosshair; touch-action: manipulation; }
+.reward-pet {
+  left: var(--x); top: var(--y); translate: -50% -50%; width: min(16%, 21cqh); z-index: 5;
+  touch-action: manipulation; animation: room-pet-roam var(--pet-duration) var(--pet-delay) ease-in-out infinite;
+}
+.pet-kitten { --pet-near: 57%; --pet-far: 85%; }
+.pet-puppy { --pet-near: 43%; --pet-far: 15%; }
+.reward-pet img { animation: room-pet-step .65s ease-in-out infinite; }
+.reward-pet.greeting img { animation: room-pet-greet .5s ease-in-out 2; }
+.reward-sparkle { position: absolute; left: 43%; top: 27%; z-index: 7; display: flex; gap: 9px; pointer-events: none; animation: room-sparkle .8s both; }
+.reward-sparkle svg { width: 24px; height: 24px; }
+.reward-sparkle svg:nth-child(2) { translate: 0 -10px; }
+.reward-piece:hover:not(:disabled), .reward-piece:active:not(:disabled), .reward-pet:hover:not(:disabled), .reward-pet:active:not(:disabled) { transform: none; }
+@keyframes room-sunbeam { from { opacity: .54; } to { opacity: .9; } }
+@keyframes room-wave { 0%, 79%, 100% { transform: rotate(0); } 85%, 94% { transform: rotate(-12deg); } 90% { transform: rotate(6deg); } }
+@keyframes room-pet-roam {
+  0%, 100% { left: var(--x); top: var(--y); }
+  22%, 30% { left: var(--pet-near); top: 79%; }
+  58%, 68% { left: var(--pet-far); top: 87%; }
+  86% { left: var(--pet-near); top: 85%; }
+}
+@keyframes room-pet-step { 50% { transform: translateY(-3px) rotate(2deg); } }
+@keyframes room-pet-greet { 45% { transform: translateY(-11px) rotate(-7deg); } }
+@keyframes room-sparkle { 0% { opacity: 0; transform: translateY(16px) scale(.65); } 35% { opacity: 1; } 100% { opacity: 0; transform: translateY(-24px) scale(1.16); } }
+
+@media (max-width: 740px) and (orientation: portrait) {
+  .reward-sidebar { max-height: min(43dvh, calc(var(--game-height) - var(--reward-dock) - 8px)); }
+  .reward-nav .quiet { flex-direction: column; }
+  .stage[data-scene="reward"] .scene-dialogue { top: auto; bottom: 32%; max-width: 70%; }
+}
+@media (max-width: 515px) {
+  .reward-balance { font-size: .79rem; padding-inline: 7px; }
+}
+@media (max-height: 565px) and (orientation: landscape) {
+  .stage[data-scene="reward"] { --reward-dock: calc(52px + var(--game-bottom)); }
+  .reward-sidebar { padding: 6px; }
+  .reward-heading { margin-bottom: 5px; }
+  .reward-heading h1 { font-size: clamp(1.45rem, 3.6vw, 2.35rem); }
+  .reward-content { padding: 5px; }
+  .reward-edit-panel p { margin-block: 4px; }
+  .reward-list { grid-template-columns: minmax(0, 1fr); max-height: max(96px, calc(100svh - 281px)); }
+  .reward-card { grid-template-columns: 48px minmax(0, 1fr); }
+  .reward-card-detail { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; align-items: center; }
+  .reward-card-detail h3 { grid-area: 1 / 1; }
+  .reward-card-detail .reward-state { grid-area: 2 / 1; }
+  .reward-card-detail .reward-price { grid-area: 1 / 2; justify-self: end; }
+  .reward-card-detail button { grid-column: 2; min-width: 56px; padding-inline: 8px; }
+  .reward-room-tip { display: none; }
+  .reward-originals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .reward-wardrobe-tip { margin-block: 3px; }
+  .reward-dialog { padding: 12px; }
+  .reward-dialog-art.reward-item-picture { height: 88px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reward-sunbeam, .reward-hero .hero-wave, .reward-pet, .reward-pet img, .reward-pet.greeting img, .reward-sparkle { animation: none; }
+}

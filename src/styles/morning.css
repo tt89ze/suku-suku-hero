@@ -1,0 +1,98 @@
+[data-scene="morning"] { grid-template-columns: minmax(0, .66fr) minmax(0, 1.34fr); }
+[data-scene="morning"] .art { background-color: #eedcbb; }
+[data-scene-id="S3"] .art, [data-scene-id="S4"] .art { background-color: #dce5ca; }
+.morning-heading h1 {
+  margin-bottom: clamp(8px, 1.5vw, 18px);
+  font-size: clamp(2.28rem, 5.3vw, 5rem);
+  line-height: .97;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+:lang(zh-CN) .morning-heading h1 { line-height: 1.12; letter-spacing: -.04em; }
+.morning-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.morning-actions:empty { display: none; }
+.morning-overlay {
+  position: absolute; inset: 0; z-index: 2; overflow: hidden;
+  pointer-events: none;
+}
+.walk-target {
+  --cue-offset: -50%;
+  position: absolute; z-index: 1; left: 50%; translate: var(--cue-offset) 0;
+  bottom: max(6%, calc(env(safe-area-inset-bottom) + 12px));
+  min-width: 0; max-width: min(72%, 22rem);
+  pointer-events: auto; text-wrap: balance;
+}
+.walk-target[aria-disabled=true] { cursor: wait; }
+@media (max-width: 550px) and (orientation: portrait) {
+  .walk-target { bottom: max(11%, calc(env(safe-area-inset-bottom) + 12px)); }
+}
+.morning-target {
+  display: grid; place-items: center;
+  pointer-events: auto; position: absolute;
+  left: var(--target-x, 74%); top: var(--target-y, 62%);
+  translate: -50% -50%; width: var(--target-size, 70px); height: var(--target-size, 70px);
+  padding: 0; border-radius: 50%;
+  border: 2px solid #fff6cf;
+  outline: 1px solid #8c7351; background: #ffe4a41a;
+  color: #244938;
+}
+.morning-target svg { grid-area: 1 / 1; width: 31px; height: 31px; }
+.morning-target svg:nth-child(2),
+.morning-overlay[data-clock-ready] .alarm-target svg:first-child { opacity: 0; }
+.morning-target[aria-disabled=true] svg:first-child { opacity: 0; }
+.morning-target[aria-disabled=true] svg:nth-child(2) { opacity: 1; }
+.morning-target:hover, .morning-target:focus-visible { box-shadow: 0 0 0 6px #fff3ad70; }
+.morning-target:focus-visible { outline: 3px solid #18543a; outline-offset: 4px; }
+.alarm-target[aria-disabled=true] { background: #fff4cc; }
+.table-target {
+  --target-size: 70px;
+  left: var(--target-x, 50%);
+  width: max(64px, var(--target-size));
+  height: max(64px, var(--target-size));
+  background: #f9df81;
+  outline: none;
+  border: 3px solid #315a47;
+  box-shadow: 0 0 0 5px #fff3b28a;
+}
+.table-target svg:first-child { rotate: 90deg; }
+.morning-overlay[data-step=arrived] .table-target svg { rotate: none; }
+.table-target[aria-disabled=true], .morning-overlay[data-step=arrived] .table-target {
+  background: #e6efc8; border-color: #457350; pointer-events: none;
+}
+.morning-bed-hero {
+  position: absolute;
+  width: var(--bed-hero-size, 28%);
+  left: var(--bed-hero-x, 31%); top: var(--bed-hero-y, 63%);
+  transform: translate(-50%, -41%) rotate(-58deg) scale(.84);
+  transform-origin: 50% 78%; transition: transform .46s ease-out;
+}
+.morning-bed-hero svg, .morning-hand svg { display: block; width: 100%; height: auto; overflow: visible; }
+.morning-overlay[data-step=idle] .morning-bed-hero .hero-eyes { animation: none; transform: scaleY(.13); }
+.morning-overlay[data-step=awake] .morning-bed-hero { transform: translate(-50%, -75%) rotate(0); }
+.morning-hand {
+  position: absolute; width: clamp(72px, 26%, 155px);
+  top: var(--target-y, 60%); left: var(--target-x, 75%);
+  transform: translate(40%, 160%) rotate(-18deg);
+  transition: transform .38s ease-out;
+}
+.morning-overlay[data-step=awake] .morning-hand { transform: translate(-8%, 2%) rotate(-31deg); }
+.hallway-hand { left: 79%; top: 77%; transform: translate(12%, 32%) rotate(-12deg); opacity: 0; }
+.morning-overlay[data-step=walking] .hallway-hand { opacity: 1; animation: morning-step .56s ease-in-out; }
+@keyframes morning-step {
+  0%, 100% { transform: translate(12%, 50%) rotate(-12deg); }
+  40% { transform: translate(-18%, -17%) rotate(-27deg); }
+  70% { transform: translate(0, 19%) rotate(-12deg); }
+}
+@media (max-width: 840px) and (orientation: portrait) {
+  [data-scene="morning"] { grid-template-columns: 1fr; }
+  [data-scene="morning"] .art { height: clamp(265px, 42svh, 455px); }
+}
+@media (max-height: 490px) and (orientation: landscape) {
+  [data-scene="morning"] { grid-template-columns: minmax(0, .74fr) minmax(0, 1.26fr); }
+  .morning-heading h1 { font-size: clamp(1.75rem, 7.8svh, 2.6rem); }
+  .morning-actions { margin-top: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .morning-bed-hero, .morning-hand { transition: none; }
+  .morning-overlay[data-step=walking] .hallway-hand { animation: none; transform: translate(8%, 5%); }
+}
