@@ -10,6 +10,7 @@ import { createRound, finishLevel, flipCard, isUnlocked, placeFood, sortItem } f
 import { beginJourney } from '../systems/journey.js';
 import { starBalance } from '../systems/pe.js';
 import { SCENE } from './navigation.js';
+import { mapArt, mapSize, mapStops } from './map-art.js';
 import { picture } from './breakfast-view.js';
 
 const habitArt = import.meta.glob('../art/classroom/*.svg', { eager: true, query: '?no-inline', import: 'default' });
@@ -61,17 +62,21 @@ export function installAdventure({ navigation, state, persist, stage, assets, au
       <div data-caption-slot></div>
       ${finished ? `<p class="adventure-banner">🏆 ${t.allDone}</p>` : ''}
       ${heroCard(t)}
+      <div class="road-map">${mapArt('wide')}${mapArt('tall')}
       <ol class="road">${t.names.map((name, i) => {
         const level = i + 1;
         const done = today.done[i];
         const open = level === today.next || (level >= 4 && done);
-        const status = done ? `✅ ${t.done}` : open ? t.play : `🔒 ${t.locked}`;
-        return `<li class="${done ? 'done' : open ? 'open' : 'locked'}${data.unlock === level ? ' unlocking' : ''}">
-          <button type="button" data-adventure-level="${level}"${open ? '' : ' disabled'}>
-            <span class="road-icon" aria-hidden="true">${mapIcons[i]}</span>
-            <small>${t.level(level)}</small><strong>${name}</strong><em>${status}</em>
-          </button></li>`;
-      }).join('')}</ol>
+        const current = level === today.next;
+        const status = done ? t.done : open ? t.play : t.locked;
+        // Each stop sits on the road in both the wide and the tall picture.
+        const place = ['wide', 'tall'].map(shape => `--${shape}-x:${mapStops[shape][i][0] / mapSize[shape][0] * 100}%;--${shape}-y:${mapStops[shape][i][1] / mapSize[shape][1] * 100}%`).join(';');
+        return `<li class="${done ? 'done' : open ? 'open' : 'locked'}${current ? ' current' : ''}${data.unlock === level ? ' unlocking' : ''}" style="${place}">
+          ${current ? `<span class="road-hero" aria-hidden="true">${heroSvg(state.hero, { plump: plumpness(state.breakfast?.last?.bites) })}</span>` : ''}
+          <button type="button" data-adventure-level="${level}" aria-label="${t.level(level)} ${name} · ${status}"${open ? '' : ' disabled'}>
+            <span aria-hidden="true">${done ? '⭐' : open ? mapIcons[i] : '🔒'}</span><b aria-hidden="true">${level}</b>
+          </button><strong>${name}</strong></li>`;
+      }).join('')}</ol></div>
       <div class="adventure-actions">
         ${button({ action: 'adventure-room', label: t.room })}
         ${button({ action: 'adventure-restart', label: t.restart, variant: finished ? 'primary' : '' })}

@@ -90,3 +90,49 @@
 /* Keep the whole court on screen; the player's hands sit in the bottom corners. */
 .sport-board .court-wrap { width: min(100%, 88dvh); }
 .sport-board .adventure-hands { position: fixed; left: 0; right: 0; bottom: -10px; margin: 0; justify-content: space-between; padding: 0 3vw; pointer-events: none; }
+
+/* Winding road map: round stops placed on top of the painted scenery. */
+.road-map { position: relative; justify-self: center; width: min(100%, 112dvh); aspect-ratio: 1000 / 560; border: 5px solid #527650; border-radius: 24px; overflow: hidden; }
+.map-art { display: block; width: 100%; height: 100%; }
+.map-art.tall { display: none; }
+.road-map .road { position: absolute; inset: 0; display: block; margin: 0; padding: 0; list-style: none; }
+.road-map .road li { position: absolute; left: var(--wide-x); top: var(--wide-y); translate: -50% -50%; width: 0; height: 0; }
+.road-map .road li::before, .road-map .road li::after { display: none; }
+.road-map .road li button { position: absolute; left: 0; top: 0; translate: -50% -50%; width: 68px; height: 68px; min-height: 0; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 6px solid #6d7278; background: #e9e4d8; font-size: 1.7rem; line-height: 1; box-shadow: 0 6px 0 #0004; opacity: 1; }
+.road-map .road li.done button { border-color: #2f7d50; background: #fff3b8; }
+.road-map .road li.open button { border-color: #e39a1f; background: #fff9e7; cursor: pointer; }
+.road-map .road li.current button { animation: stop-pulse 1.4s ease-in-out infinite; }
+.road-map .road li b { position: absolute; right: -10px; bottom: -8px; width: 26px; height: 26px; display: grid; place-items: center; font-size: .95rem; border-radius: 50%; background: #3d2f70; color: #fff; border: 2px solid #fff; }
+.road-map .road li strong { position: absolute; top: 42px; left: 0; translate: -50% 0; width: max-content; max-width: 150px; text-align: center; font-size: .82rem; line-height: 1.15; padding: 2px 10px; border-radius: 999px; background: #fffbedee; border: 2px solid #a8754c; }
+.road-hero { position: absolute; left: -72px; top: -62px; width: 52px; pointer-events: none; animation: hero-hop 1.4s ease-in-out infinite; }
+.road-hero svg { display: block; width: 100%; height: auto; }
+.road-map .road li.unlocking button { animation: unlock-glow 1s ease-in-out 1.5s 3; }
+.road-map .road li.unlocking button::after { border-radius: 50%; font-size: 2.2rem; }
+@keyframes stop-pulse { 50% { box-shadow: 0 0 0 12px #ffe18baa; } }
+@keyframes hero-hop { 50% { translate: 0 -9px; } }
+.hero-card { padding: 4px 16px; justify-self: center; }
+.hero-card-art svg { height: 92px; }
+.hero-card-info { gap: 0; font-size: .82rem; }
+.hero-card-info h2 { font-size: 1rem; }
+@media (orientation: portrait) {
+  .road-map { width: min(100%, 520px); aspect-ratio: 600 / 1000; }
+  .map-art.wide { display: none; }
+  .map-art.tall { display: block; }
+  .road-map .road li { left: var(--tall-x); top: var(--tall-y); }
+}
+@media (max-width: 500px), (max-height: 500px) {
+  .road-map .road li button { width: 54px; height: 54px; font-size: 1.3rem; border-width: 4px; }
+  .road-map .road li strong { top: 32px; font-size: .7rem; max-width: 110px; }
+  .road-hero { left: -58px; top: -50px; width: 40px; }
+}
+.road-map { margin-inline: auto; }
+/* On wide screens the hero sits beside the map so the whole road fits without scrolling. */
+@media (orientation: landscape) and (min-width: 900px) {
+  .adventure-board:has(.road-map) { width: min(100%, 1400px); margin-inline: auto; display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 8px 14px; align-content: start; }
+  .adventure-board:has(.road-map) > * { grid-column: 1 / -1; }
+  .adventure-board:has(.road-map) > .hero-card { grid-column: 1; flex-direction: column; align-self: center; gap: 6px; padding: 12px; }
+  .adventure-board:has(.road-map) > .road-map { grid-column: 2; width: min(100%, calc((100dvh - 250px) * 1.78)); min-width: 520px; }
+  .adventure-board:has(.road-map) .hero-card-art svg { height: 150px; }
+  .adventure-board:has(.road-map) .hero-card-info meter { width: 150px; }
+  .adventure-board:has(.road-map) .hero-card-info label { flex-direction: column; gap: 0; }
+}
