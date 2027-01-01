@@ -41,9 +41,9 @@ function finish(state, id) {
 }
 
 test('catalogue has configured prices, unique IDs, bilingual copy, original art and valid slots', () => {
-  assert.equal(rewards.length, 23);
+  assert.equal(rewards.length, 31);
   assert.equal(new Set(rewards.map(item => item.id)).size, rewards.length);
-  assert.deepEqual(rewards.map(item => item.price), [5, 10, 10, 15, 20, 20, 25, 30, 10, 15, 20, 10, 10, 15, 10, 15, 30, 35, 10, 15, 15, 20, 25]);
+  assert.deepEqual(rewards.map(item => item.price), [5, 10, 10, 15, 20, 20, 25, 30, 10, 15, 20, 10, 10, 15, 10, 15, 30, 35, 10, 15, 15, 20, 25, 10, 10, 5, 10, 15, 25, 20, 10]);
   for (const item of rewards) {
     assert.ok(rewardCategories.includes(item.category));
     assert.ok(['equipment', 'room', 'pet'].includes(item.type));
@@ -95,11 +95,11 @@ test('all wearable items show one personalised hero and type-specific thumbnails
   }
 });
 
-test('all seven room and pet rewards still use standalone artwork in both locales', () => {
+test('all fifteen room and pet rewards still use standalone artwork in both locales', () => {
   const state = funded(500);
   const assets = { get: id => ({ src: `/${id}.svg` }) };
   const items = rewards.filter(item => !item.slot);
-  assert.equal(items.length, 7);
+  assert.equal(items.length, 15);
   for (const item of items) {
     for (const text of Object.values(messages)) {
       const dialog = rewardPanel(text, { panel: 'shop', filter: 'all', dialog: { kind: 'shop', id: item.id } }, state, assets).split('<dialog')[1];
@@ -305,7 +305,7 @@ test('repeated journey resets keep the exact room, including deliberate removals
     assert.equal(state.journey.morningScene, morningScene);
     assert.equal(starBalance(state), 0);
   }
-  assert.deepEqual(Object.keys(state.room.placed).sort(), ['potted-plant', 'rug', 'teddy']);
+  assert.deepEqual(Object.keys(state.room.placed).sort(), ['balloons', 'basketball', 'fishbowl', 'football', 'fruit-bowl', 'kite', 'lamp', 'potted-plant', 'robot', 'rug', 'teddy']);
   assert.deepEqual(Object.keys(state.room.pets), ['kitten']);
   resetHero(state);
   const after = restore(map.get(SAVE_KEY));

@@ -22,7 +22,7 @@ export default {
   petHello: 'Your pet says hello!', place: 'Place', move: 'Move', store: 'Return to My Items',
   placeHere: 'Place here', invalid: 'Try a marked spot for this decoration.',
   left: 'Move left', right: 'Move right', up: 'Move up', down: 'Move down', nextSpot: 'Next placement area',
-  playAgain: 'Play Again',
+  cheers: ['Yay! Let’s dance!', 'I love my room!', 'Water keeps me fresh!', 'Let’s play outside!'], playAgain: 'Play Again',
   journeyDetail: 'Start again with your hero. Your levels and star balance reset. Your room, pets and purchases stay with you.',
   newGame: 'New journey', roomName: name => `${name}’s room`, petName: name => `Say hello to your ${name.toLowerCase()}`,
 };

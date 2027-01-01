@@ -4,7 +4,7 @@ import { button, sceneHeading } from '../components/game-ui.js';
 import { adventureLevels, mapIcons, plateSections } from '../data/adventure.js';
 import { foodById } from '../data/breakfast-foods.js';
 import { breakfastRules } from '../data/breakfast-rules.js';
-import { junkCount, plumpness } from '../systems/breakfast.js';
+import { heaviness, plumpness } from '../systems/breakfast.js';
 import { quizMode, quizStats } from '../systems/quiz.js';
 import { createRound, finishLevel, flipCard, isUnlocked, placeFood, sortItem } from '../systems/adventure.js';
 import { beginJourney } from '../systems/journey.js';
@@ -12,6 +12,7 @@ import { starBalance } from '../systems/pe.js';
 import { SCENE } from './navigation.js';
 import { playLevelIntro } from './level-intro.js';
 import { playLevelStory } from './level-story.js';
+import { levelProgress } from '../systems/progress.js';
 import { narrate, stopNarration } from '../systems/narration.js';
 import { mapArt, mapSize, mapStops } from './map-art.js';
 import { picture } from './breakfast-view.js';
@@ -27,7 +28,7 @@ export function installAdventure({ navigation, state, persist, stage, assets, au
   function heroCard(t) {
     const meal = state.breakfast?.last;
     const meters = [
-      [t.food, Math.max(0, (meal?.rating ?? 0) / 3 - junkCount(meal?.bites) / 10)],
+      [t.food, Math.max(0, (meal?.rating ?? 0) / 3 - heaviness(meal?.bites) / 10)],
       [t.move, Math.min(1, (state.pe?.last?.jumps ?? 0) / 10)],
       [t.brain, state.quiz ? quizStats(state.quiz).correct / 5 : 0],
     ];
@@ -40,17 +41,7 @@ export function installAdventure({ navigation, state, persist, stage, assets, au
   }
 
   // Which of the six levels are finished today, and which one is open now.
-  function progress() {
-    const id = state.journey?.id;
-    const meal = state.breakfast?.last;
-    const pe = Boolean(state.pe?.last && state.pe.journey === id);
-    const quiz = pe || Boolean(state.quiz && state.quiz.mealId === id && quizMode(state.quiz) === 'summary');
-    const breakfast = quiz || Boolean(!state.breakfast?.active && meal?.id === id &&
-      junkCount(meal.bites) < breakfastRules.junkLimit);
-    const done = [breakfast, quiz, pe, ...adventureLevels.map(level => Boolean(state.levels?.[level]))];
-    const next = done.indexOf(false) + 1;
-    return { done, next };
-  }
+  const progress = () => levelProgress(state);
 
   function mapPanel(labels, data) {
     const t = labels.adventure;

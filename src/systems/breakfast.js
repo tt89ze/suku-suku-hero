@@ -14,7 +14,13 @@ export function junkCount(bites = []) {
   return bites.filter(id => foodById[id]?.group === 'sometimes' || id === 'soda' || id === 'chocolate-milk').length;
 }
 
-export const plumpness = bites => Math.min(1, junkCount(bites) / 4);
+// The body gets rounder from sometimes foods, and from eating much more grains and protein than a plate needs.
+export function heaviness(bites = []) {
+  const mains = bites.filter(id => ['grain', 'protein'].includes(foodById[id]?.group)).length;
+  return junkCount(bites) + Math.max(0, mains - 5);
+}
+
+export const plumpness = bites => Math.min(1, heaviness(bites) / 4);
 
 export function mealStats(bites) {
   let streak = 0;

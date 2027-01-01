@@ -4,7 +4,7 @@ import { heroHandSvg } from '../characters/hero-hand.js';
 import { button, sceneHeading } from '../components/game-ui.js';
 import { foodById, foodGroups, foods, plateGroups } from '../data/breakfast-foods.js';
 import { breakfastRules } from '../data/breakfast-rules.js';
-import { canEat, hasRecoveryBite, junkCount, plumpness, mealEnergy, mealStats, platePortions } from '../systems/breakfast.js';
+import { canEat, hasRecoveryBite, heaviness, plumpness, mealEnergy, mealStats, platePortions } from '../systems/breakfast.js';
 
 export function picture(id, assets, label = '') {
   const image = assets.get(id);
@@ -70,12 +70,13 @@ export function breakfastPanel(text, meal, ui, hero, assets) {
   <div class="meal-layout">
   <div class="meal-caption" data-caption-slot></div>
   <div class="meal-family" aria-hidden="true"></div>
-  <figure class="meal-mirror ${mood}${junkCount(meal.bites) ? ' heavier' : ''}">
+  <figure class="meal-mirror ${mood}${heaviness(meal.bites) ? ' heavier' : ''}">
+    <p class="mirror-bubble">${labels.bubbles[Math.min(heaviness(meal.bites), labels.bubbles.length - 1)]}</p>
     ${heroSvg(hero, { plump: plumpness(meal.bites) })}
-    ${junkCount(meal.bites) >= 3 ? '<span class="sweat" aria-hidden="true">💦</span>' : ''}
-    <div class="junk-pips" aria-hidden="true">${Array.from({ length: breakfastRules.junkLimit }, (_, i) => `<i class="${i < junkCount(meal.bites) ? 'on' : ''}">🍩</i>`).join('')}</div>
-    <figcaption>${junkCount(meal.bites) >= breakfastRules.junkLimit ? labels.bodyHeavy
-      : junkCount(meal.bites) ? labels.bodyChanging : labels.yourCharacter}</figcaption>
+    ${heaviness(meal.bites) >= 3 ? '<span class="sweat" aria-hidden="true">💦</span>' : ''}
+    <div class="junk-pips" aria-hidden="true">${Array.from({ length: breakfastRules.junkLimit }, (_, i) => `<i class="${i < heaviness(meal.bites) ? 'on' : ''}">🎈</i>`).join('')}</div>
+    <figcaption>${heaviness(meal.bites) >= breakfastRules.junkLimit ? labels.bodyHeavy
+      : heaviness(meal.bites) ? labels.bodyChanging : labels.yourCharacter}</figcaption>
   </figure>
   <div class="meal-play">
   <div class="meal-artwork ${mood} ${ui.phase}">
@@ -115,7 +116,7 @@ export function breakfastPanel(text, meal, ui, hero, assets) {
 
 export function resultsPanel(text, receipt, balance, ui, assets, hero) {
   const labels = text.breakfast;
-  const retry = junkCount(receipt.bites) >= breakfastRules.junkLimit;
+  const retry = heaviness(receipt.bites) >= breakfastRules.junkLimit;
   return `<div class="result-header">
     <div class="meal-head">${sceneHeading(labels.results)}</div>
     <div class="meal-rating" aria-label="${labels.rating}: ${receipt.rating}/3">

@@ -127,6 +127,17 @@ export function installRewardRoom({ navigation, stage, state, assets, audio, spe
     }, { signal });
 
     stage.addEventListener('click', event => {
+      const dancer = event.target.closest('.reward-hero');
+      if (dancer && !ui.edit) {
+        const cheers = text().reward.cheers;
+        ui.cheer = ((ui.cheer ?? -1) + 1) % cheers.length;
+        effect('select');
+        dancer.dataset.say = cheers[ui.cheer];
+        dancer.classList.remove('dance');
+        dancer.getBoundingClientRect();
+        dancer.classList.add('dance');
+        return;
+      }
       const button = event.target.closest('button');
       const piece = button?.dataset.roomItem;
       if (piece) {

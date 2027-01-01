@@ -22,7 +22,7 @@ export default {
   petHello: '宠物在向你打招呼！', place: '摆放', move: '移动', store: '收回物品',
   placeHere: '放在这里', invalid: '请试试标记出来的摆放位置。',
   left: '向左移动', right: '向右移动', up: '向上移动', down: '向下移动', nextSpot: '下一个摆放区域',
-  playAgain: '再玩一次',
+  cheers: ['耶！一起跳舞！', '我喜欢我的房间！', '喝水让我精神好！', '我们去外面玩吧！'], playAgain: '再玩一次',
   journeyDetail: '和小英雄重新出发。关卡进度和星星余额会重置。你的房间、宠物和已购买的物品都会保留。',
   newGame: '新旅程', roomName: name => `${name}的房间`, petName: name => `和${name}打招呼`,
 };

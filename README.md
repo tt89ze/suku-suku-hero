@@ -23,9 +23,9 @@ Design your hero, wake up, have breakfast with Mum and Dad, then follow the road
 | 5 | 🍽️ Build a plate | Put dinner into the right parts of the plate | ¼ grains · ¼ protein · ½ vegetables and fruit |
 | 6 | 🧠 Habit match | Find the matching pairs | Brushing, water, sleep, hand washing and more |
 
-Stars you earn can be spent in the **Reward Room** on outfits, hats, decorations, plants and pets.
+Stars you earn can be spent in the **Reward Room** on outfits, hats, decorations, toys, plants and pets. Tap your hero there to make them dance, and fill the trophy shelf by finishing levels.
 
-**Choices matter.** Four or more "sometimes" foods at breakfast make the hero in the mirror rounder and tired, and breakfast has to be eaten again before school.
+**Choices matter.** Too many "sometimes" foods, or far more grains and meat than a plate needs, make the hero in the mirror rounder and tired, and breakfast has to be eaten again before school.
 
 ## 🎮 Controls
 

@@ -3,6 +3,8 @@ import { heroSvg, wearableThumbnail } from '../characters/avatar.js';
 import { sceneHeading } from '../components/game-ui.js';
 import { rewardById, rewardCategories, rewards } from '../data/rewards.js';
 import { starBalance } from '../systems/pe.js';
+import { levelProgress } from '../systems/progress.js';
+import { mapIcons } from '../data/adventure.js';
 import { isOwned, purchaseStatus, rewardEquipment } from '../systems/reward-room.js';
 import { rewardPicture } from './reward-artwork.js';
 
@@ -97,7 +99,7 @@ function listPanel(text, ui, state, assets) {
       ${['all', ...rewardCategories].map(key => `<option value="${key}"${key === ui.filter ? ' selected' : ''}>${labels[key]}</option>`).join('')}
     </select></label>` : ''}
   </div>
-  ${ui.panel === 'room' ? `<p class="reward-room-tip">${labels.intro}</p>` : ''}
+  ${ui.panel === 'room' ? `<p class="reward-room-tip">${labels.intro}</p>${trophies(text, state)}` : ''}
   ${ui.panel !== 'room' ? '<div class="reward-caption" data-caption-slot></div>' : ''}
   ${wardrobe ? `<div class="reward-originals">
       ${[['outfit', 'freeOutfit'], ['accessory', 'freeAccessory'], ['hat', 'freeHat']].map(([slot, title]) =>
@@ -106,6 +108,15 @@ function listPanel(text, ui, state, assets) {
     </div><p class="reward-wardrobe-tip">${labels.hatRule}</p>` : ''}
   <div class="reward-list" tabindex="0" aria-label="${labels[ui.panel]}">
     ${visible.length ? visible.map(item => card(text, ui, state, assets, item)).join('') : `<p class="reward-empty">${wardrobe ? labels.original : empty}</p>`}
+  </div>`;
+}
+
+// A shelf of medals for finished levels, and how much of the shop has been collected.
+function trophies(text, state) {
+  const { done } = levelProgress(state);
+  return `<div class="reward-trophies">
+    <ul>${done.map((won, i) => `<li class="${won ? 'won' : ''}" title="${text.adventure.names[i]}" aria-label="${text.adventure.names[i]}">${won ? mapIcons[i] : '🔒'}</li>`).join('')}</ul>
+    <p>🏆 ${done.filter(Boolean).length}/${done.length} · 🎁 ${Object.keys(state.room.owned).length}/${rewards.length}</p>
   </div>`;
 }
 

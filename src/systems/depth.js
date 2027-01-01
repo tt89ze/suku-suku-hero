@@ -65,6 +65,12 @@ export function installDepth({ stage }) {
       { duration: 900, easing: 'ease-out' });
   }
 
+  stage.addEventListener('click', event => {
+    const drawing = event.target.closest('.meal-mirror')?.querySelector('svg');
+    if (drawing && !calm.matches) drawing.animate?.(
+      [{ rotate: '0deg' }, { rotate: '-6deg' }, { rotate: '6deg' }, { rotate: '0deg' }], { duration: 500 });
+  });
+
   let lastParty = 0;
   function party() {
     if (calm.matches || performance.now() - lastParty < 2500) return;

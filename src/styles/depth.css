@@ -128,3 +128,23 @@ button.primary:active, .story-go:active, .market-choices button:active { transla
 /* Reminder that a replayed level does not change saved stars */
 body[data-replay]::after { content: "🔁 Replay · stars unchanged"; position: fixed; z-index: 30; left: 50%; top: 4px; translate: -50% 0; padding: 3px 12px; border-radius: 999px; background: #1d3d2fe6; color: #fff; font: 700 .8rem/1.4 sans-serif; white-space: nowrap; pointer-events: none; }
 html[lang="zh-CN"] body[data-replay]::after { content: "🔁 重玩 · 星星不变"; }
+
+/* The hero talks back from the mirror */
+.mirror-bubble { margin: 0; padding: 5px 10px; border-radius: 14px; background: #fff; border: 2px solid #9b613f; font: 700 .85rem/1.25 inherit; font-family: inherit; text-align: center; }
+.meal-mirror { cursor: pointer; }
+@media (max-width: 760px) { .mirror-bubble { display: none; } }
+
+/* A livelier Reward Room */
+.reward-field .reward-hero { display: block; pointer-events: auto; cursor: pointer; bottom: 9%; left: 45%; width: min(20%, 30cqh); }
+.reward-hero[data-say]::before { content: attr(data-say); position: absolute; bottom: 100%; left: 50%; translate: -50% 0; width: max-content; max-width: 220px; padding: 6px 12px; border-radius: 14px; background: #fff; border: 2px solid #43382f; font-weight: 800; text-align: center; }
+.reward-hero.dance svg { animation: dance 1.2s ease-in-out; transform-origin: 50% 100%; }
+@keyframes dance { 15% { rotate: -9deg; translate: 0 -12%; } 35% { rotate: 9deg; translate: 0 0; } 55% { rotate: -9deg; translate: 0 -12%; } 75% { rotate: 360deg; } 100% { rotate: 360deg; } }
+.reward-piece.piece-football, .reward-piece.piece-basketball { width: 7.5%; }
+.reward-piece.piece-balloons, .reward-piece.piece-kite { width: 9%; z-index: 1; }
+.reward-piece.piece-lamp, .reward-piece.piece-robot { width: 8.5%; }
+.reward-piece.piece-fruit-bowl, .reward-piece.piece-fishbowl { width: 10%; }
+.reward-trophies ul { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin: 8px 0 4px; padding: 6px; list-style: none; background: #b9854f; border-radius: 12px; border-bottom: 7px solid #7d5330; }
+.reward-trophies li { aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: #0000002e; font-size: 1.05rem; }
+.reward-trophies li.won { background: radial-gradient(circle at 35% 30%, #fff6b8, #f2b924); box-shadow: 0 3px 0 #8a6414; }
+.reward-trophies p { margin: 0; font-weight: 800; text-align: center; }
+@media (prefers-reduced-motion: reduce) { .reward-hero.dance svg { animation: none; } }
