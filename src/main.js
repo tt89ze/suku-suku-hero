@@ -39,11 +39,20 @@ import { quizAssets } from './systems/quiz-assets.js';
 import { peAssets } from './systems/pe-assets.js';
 import { rewardAssets } from './systems/reward-assets.js';
 import { beginJourney } from './systems/journey.js';
-import { load, resetHero, save } from './systems/save.js';
+import { load, resetHero, save as store } from './systems/save.js';
 import { narrate, stopNarration, unlockNarration } from './systems/narration.js';
 
 const app = document.querySelector('#app');
 const state = load();
+
+// Playing a passed level again is a practice round: what was already earned stays saved as it is.
+let replay;
+const save = (next = state) => store(replay ? { ...next, ...replay } : next);
+function endReplay() {
+  Object.assign(state, replay);
+  replay = undefined;
+  delete document.body.dataset.replay;
+}
 const audio = createAudio();
 let category = 'skin';
 let draft = { ...state.hero };
@@ -92,6 +101,7 @@ const morningOverlay = art.querySelector('.morning-overlay');
 const tag = art.querySelector('.name-tag');
 const loading = createLoadingStatus(art.querySelector('.asset-status'));
 const transition = createSceneTransition(stage);
+let shownLayout;
 const settings = app.querySelector('.settings');
 const confirm = app.querySelector('.confirm');
 const subtitle = art.querySelector('.scene-dialogue');
@@ -112,10 +122,13 @@ const navigation = createSceneNavigator({
       save(state);
     }
     if (announce) {
-      transition();
+      // Moving between steps of one scene (breakfast reminders) must not flash or scroll the screen.
+      const arrived = route.scene.layout !== shownLayout;
+      if (arrived) transition();
       app.querySelector('#scene-title')?.focus({ preventScroll: true });
-      window.scrollTo(0, 0);
+      if (arrived) window.scrollTo(0, 0);
     }
+    shownLayout = route.scene.layout;
     speak();
     audio.music(route.scene.track, state.audio);
     loadArtwork(route);
@@ -135,8 +148,20 @@ installMorningScenes({ stage, overlay: morningOverlay, navigation, audio, speak,
 const openSport = installSport({ navigation, state, stage, audio, text: currentText, persist: () => save(state) });
 const openMap = () => navigation.go(SCENE.MAP, { data: {} });
 // Levels 1 to 3 are the school day; levels 4 to 6 are installed with the road map.
-function openStoryLevel(level) {
+function openStoryLevel(level, passed = false) {
   const hero = { ...state.hero };
+  if (passed && level <= 2) {
+    replay = { breakfast: state.breakfast, quiz: state.quiz };
+    document.body.dataset.replay = '';
+    if (level === 2) {
+      state.quiz = undefined;
+      classroom.open({ hero, breakfast: replay.breakfast.last });
+    } else {
+      state.breakfast = { last: null, earnedStars: replay.breakfast.earnedStars, active: newMeal(state.journey.id) };
+      navigation.go(SCENE.BREAKFAST, { data: { hero } });
+    }
+    return;
+  }
   if (level === 2) classroom.open({ hero, breakfast: state.breakfast.last });
   else if (level === 3) pe.open(hero);
   else {
@@ -149,7 +174,7 @@ function openStoryLevel(level) {
   }
 }
 const pe = installPe({ openSport, navigation, state, stage, assets, audio, speak, stopSpeech: stopNarration, text: currentText, persist: () => save(state) });
-installAdventure({ navigation, state, stage, assets, audio, speak, text: currentText, persist: (next = state) => save(next), openLevel: level => openStoryLevel(level) });
+installAdventure({ navigation, state, stage, assets, audio, speak, text: currentText, persist: (next = state) => save(next), openLevel: openStoryLevel });
 const rewardRoom = installRewardRoom({ navigation, state, stage, assets, audio, speak, text: currentText, persist: save });
 const classroom = installClassroom({ navigation, state, stage, assets, audio, speak, persist: () => save(state), openPe: openMap });
 const resumeBreakfast = installBreakfast({
@@ -213,6 +238,7 @@ function renderControls() {
 }
 
 function render({ id, scene, data }) {
+  if (replay && !['breakfast', 'breakfast-result', 'classroom'].includes(scene.layout)) endReplay();
   const text = currentText();
   document.documentElement.lang = state.language;
   document.title = text.game;

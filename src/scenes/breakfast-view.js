@@ -70,7 +70,7 @@ export function breakfastPanel(text, meal, ui, hero, assets) {
   <div class="meal-layout">
   <div class="meal-caption" data-caption-slot></div>
   <div class="meal-family" aria-hidden="true"></div>
-  <figure class="meal-mirror ${junkCount(meal.bites) && junkCount(meal.bites.slice(-1)) ? 'puff ' : ''}${mood}${junkCount(meal.bites) ? ' heavier' : ''}">
+  <figure class="meal-mirror ${mood}${junkCount(meal.bites) ? ' heavier' : ''}">
     ${heroSvg(hero, { plump: plumpness(meal.bites) })}
     ${junkCount(meal.bites) >= 3 ? '<span class="sweat" aria-hidden="true">💦</span>' : ''}
     <div class="junk-pips" aria-hidden="true">${Array.from({ length: breakfastRules.junkLimit }, (_, i) => `<i class="${i < junkCount(meal.bites) ? 'on' : ''}">🍩</i>`).join('')}</div>

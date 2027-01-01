@@ -110,9 +110,6 @@ button.primary:active, .story-go:active, .market-choices button:active { transla
 
 /* Too many sometimes foods: the mirror reacts on every sweet bite */
 .meal-mirror { position: relative; }
-.meal-mirror.puff svg { animation: puff .9s cubic-bezier(.3, 1.6, .5, 1); transform-origin: 50% 100%; }
-.meal-mirror.puff.sleepy svg, .meal-mirror.puff { animation-fill-mode: both; }
-@keyframes puff { 0% { scale: .82 1.05; } 45% { scale: 1.2 .92; } 100% { scale: 1; } }
 .junk-pips { display: flex; gap: 4px; font-size: 1.25rem; }
 .junk-pips i { font-style: normal; filter: grayscale(1); opacity: .3; }
 .junk-pips i.on { filter: none; opacity: 1; }
@@ -120,10 +117,14 @@ button.primary:active, .story-go:active, .market-choices button:active { transla
 .meal-mirror .sweat { position: absolute; top: 16%; right: 12%; font-size: 2rem; animation: sweat 1s ease-in infinite; }
 @keyframes sweat { from { translate: 0 -8px; } to { translate: 0 14px; opacity: .2; } }
 @media (max-width: 760px) { .junk-pips { font-size: .7rem; gap: 1px; } .meal-mirror .sweat { font-size: 1rem; } }
-@media (prefers-reduced-motion: reduce) { .meal-mirror.puff svg, .meal-mirror .sweat { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .meal-mirror .sweat { animation: none; } }
 
 /* The way forward after too many sweets stays on screen */
 .stage [data-action="meal-retry"] { position: fixed; z-index: 20; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); }
 @media (max-width: 600px) and (orientation: portrait) { .meal-mirror svg { height: 70px; } .meal-mirror { gap: 2px; } .meal-mirror figcaption { line-height: 1.1; } }
 @media (max-width: 600px) and (orientation: portrait) { .stage[data-scene="pe"]:not(:has([data-pe-mode="playing"], [data-pe-mode="practice"])) .art { height: calc(100% - 290px); } }
 @media (max-width: 600px) and (orientation: portrait) { .stage[data-scene="pe"]:has([data-pe-mode="playing"], [data-pe-mode="practice"]) .art { height: calc(100% - 196px); } }
+
+/* Reminder that a replayed level does not change saved stars */
+body[data-replay]::after { content: "🔁 Replay · stars unchanged"; position: fixed; z-index: 30; left: 50%; top: 4px; translate: -50% 0; padding: 3px 12px; border-radius: 999px; background: #1d3d2fe6; color: #fff; font: 700 .8rem/1.4 sans-serif; white-space: nowrap; pointer-events: none; }
+html[lang="zh-CN"] body[data-replay]::after { content: "🔁 重玩 · 星星不变"; }

@@ -69,7 +69,7 @@ export function installAdventure({ navigation, state, persist, stage, assets, au
       <ol class="road">${t.names.map((name, i) => {
         const level = i + 1;
         const done = today.done[i];
-        const open = level === today.next || (level >= 3 && done);
+        const open = level === today.next || done;
         const current = level === today.next;
         const status = done ? t.done : open ? t.play : t.locked;
         // Each stop sits on the road in both the wide and the tall picture.
@@ -213,7 +213,7 @@ export function installAdventure({ navigation, state, persist, stage, assets, au
             onSpeak: line => narrate(line, state.language, state.audio.narration),
             onGo: () => {
               stopNarration();
-              if (level <= 3) openLevel(level);
+              if (level <= 3) openLevel(level, progress().done[level - 1]);
               else navigation.go(levelScenes[level], { data: { hero: { ...state.hero }, round: createRound(level) } });
               playLevelIntro(level, `${text().adventure.level(level)} · ${text().adventure.names[level - 1]}`);
             },

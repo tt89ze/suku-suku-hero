@@ -52,6 +52,19 @@ export function installDepth({ stage }) {
     }
   }
 
+  // The hero in the mirror bounces once when another sometimes food is eaten, not on every redraw.
+  let sweets = 0;
+  function puff() {
+    const mirror = stage.querySelector('.meal-mirror');
+    if (!mirror) return;
+    const now = mirror.querySelectorAll('.junk-pips .on').length;
+    const more = now > sweets;
+    sweets = now;
+    if (more && !calm.matches) mirror.querySelector('svg')?.animate?.(
+      [{ scale: '.82 1.05' }, { scale: '1.2 .92', offset: .45 }, { scale: '1' }],
+      { duration: 900, easing: 'ease-out' });
+  }
+
   let lastParty = 0;
   function party() {
     if (calm.matches || performance.now() - lastParty < 2500) return;
@@ -76,16 +89,20 @@ export function installDepth({ stage }) {
         if (node.matches('.court-call.goal, .adventure-result, .pe-stats.results') || node.querySelector?.('.court-call.goal, .adventure-result, .pe-stats.results')) party();
       }
     }
+    puff();
   }).observe(document.body, { childList: true, subtree: true });
   light(document.body);
 
-  // Each new scene swings gently into view.
+  // A new scene swings gently into view. Redraws inside the same scene must stay perfectly still.
+  let shown = stage.dataset.scene;
   new MutationObserver(() => {
+    if (stage.dataset.scene === shown) return;
+    shown = stage.dataset.scene;
     if (calm.matches) return;
     stage.querySelector('.copy')?.animate?.(
       [{ opacity: 0, transform: 'perspective(900px) translateY(28px) rotateX(7deg) scale(.97)' }, { opacity: 1, transform: 'none' }],
       { duration: 420, easing: 'cubic-bezier(.2,.9,.3,1.15)' });
-  }).observe(stage, { attributes: true, attributeFilter: ['data-scene-id'] });
+  }).observe(stage, { attributes: true, attributeFilter: ['data-scene'] });
 
   // The map, cards and story characters lean with the mouse or finger.
   window.addEventListener('pointermove', event => {
