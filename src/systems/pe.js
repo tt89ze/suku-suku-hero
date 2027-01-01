@@ -105,9 +105,15 @@ export function finishSport(state, sport, game, id) {
   state.pe = {
     ...progress, active: null, bonusAwarded: progress.bonusAwarded || bonus > 0,
     earnedStars: progress.earnedStars + reward,
-    last: { id, sport, jumps: game.hits * 2, energy: game.energy, reward, bonus },
+    last: { id, sport, jumps: game.hits * 2, energy: game.energy, reward, bonus, ...workouts(progress, game.hits * 2) },
   };
   return state.pe.last;
+}
+
+// How many of today's PE classes had five or more good jumps. It shapes the hero (see progress.js).
+function workouts(progress, jumps) {
+  const rounds = (progress.last?.rounds ?? 0) + (jumps >= 5 ? 1 : 0);
+  return rounds ? { rounds } : {};
 }
 
 export function peReward(jumps) {
@@ -143,7 +149,7 @@ export function finishPe(state, sessionId) {
   state.pe = {
     ...progress, active: null, bonusAwarded: progress.bonusAwarded || bonus > 0,
     earnedStars: progress.earnedStars + reward,
-    last: { id: active.id, jumps: active.jumps, energy: active.energy, reward, bonus },
+    last: { id: active.id, jumps: active.jumps, energy: active.energy, reward, bonus, ...workouts(progress, active.jumps) },
   };
   return state.pe.last;
 }
@@ -158,6 +164,7 @@ export function restorePe(raw, journey) {
     [0, rules.bonus].includes(raw.last.bonus) ? {
       ...(['football', 'basketball'].includes(raw.last.sport) && { sport: raw.last.sport }),
       id: raw.last.id, jumps: raw.last.jumps, energy: raw.last.energy, reward: raw.last.reward, bonus: raw.last.bonus,
+      ...(Number.isInteger(raw.last.rounds) && raw.last.rounds > 0 && { rounds: raw.last.rounds }),
     } : null;
   const saved = raw.active;
   // Older rounds were saved with a three-second countdown and no explicit duration.

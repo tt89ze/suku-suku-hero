@@ -219,9 +219,9 @@ html[lang="zh-CN"] body[data-replay]::after { content: "🔁 重玩 · 星星不
   .stage[data-scene="reward"] .reward-nav .reward-replay { order: 6; }
 }
 
-.pe-body { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 14px; }
+.pe-body { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 48px; }
 .pe-body figure { margin: 0; text-align: center; font-weight: 800; font-size: .8rem; }
-.pe-body svg { display: block; height: clamp(70px, 14dvh, 120px); width: auto; margin-inline: auto; }
+.pe-body svg { display: block; height: clamp(80px, 17dvh, 170px); width: auto; margin-inline: auto; }
 .pe-body > span { font-size: 1.6rem; }
 .pe-body p { width: 100%; margin: 0; text-align: center; font-weight: 800; color: #2f7d50; }
 

@@ -15,7 +15,7 @@ export default {
   pause: '暂停', paused: '已暂停', resume: '继续', time: '剩余时间', score: '跳绳次数',
   pausedTip: `已暂停。${tapJump}`,
   energy: '游戏能量', energyNote: '能量条显示的是游戏里的能量。',
-  bodyBefore: '早餐以后', bodyAfter: '跳绳以后', lighter: '跳得好！身体轻了、更有力了！', jumpMore: '跳满 5 下，身体会变轻！',
+  bodyBefore: '体育课前', bodyAfter: '跳绳以后', lighterBit: '轻了一点！再上一次体育课，会更轻。', lighter: '跳得好！身体轻了、更有力了！', jumpMore: '跳满 5 下，身体会变轻！',
   results: '体育课成绩', reward: '体育课获得的星星', bonus: '旅程奖励', balance: '星星余额',
   praise: '真棒，小英雄！每天运动和玩耍，有助于保持身体健康！',
   praiseFull: '哇，你好棒！你的能量满格啦！',

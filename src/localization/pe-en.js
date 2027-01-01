@@ -15,7 +15,7 @@ export default {
   pause: 'Pause', paused: 'Paused', resume: 'Resume', time: 'Time left', score: 'Jumps',
   pausedTip: `Paused. ${tapJump}`,
   energy: 'Game energy', energyNote: 'Energy is a game meter.',
-  bodyBefore: 'After breakfast', bodyAfter: 'After jumping', lighter: 'Great jumping! You feel lighter and stronger!', jumpMore: 'Jump 5 times or more to feel lighter!',
+  bodyBefore: 'Before PE', bodyAfter: 'After jumping', lighterBit: 'A little lighter! Play PE again to feel even lighter.', lighter: 'Great jumping! You feel lighter and stronger!', jumpMore: 'Jump 5 times or more to feel lighter!',
   results: 'PE results', reward: 'PE stars earned', bonus: 'Journey bonus', balance: 'Star balance',
   praise: 'Great effort, hero! Moving and playing every day helps keep our bodies healthy!',
   praiseFull: 'Wow, you are so strong! Your energy is full again!',

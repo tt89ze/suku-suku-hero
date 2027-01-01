@@ -33,7 +33,7 @@ function bodyChange(labels, state) {
   if (!before) return '';
   const figure = (points, name) => `<figure>${heroSvg(state.hero, { plump: Math.min(1, points / 4) })}<figcaption>${name}</figcaption></figure>`;
   return `<div class="pe-body">${figure(before, labels.bodyBefore)}<span aria-hidden="true">➜</span>${figure(after, labels.bodyAfter)}
-    <p>${after < before ? labels.lighter : labels.jumpMore}</p></div>`;
+    <p>${after >= before ? labels.jumpMore : after > 0 ? labels.lighterBit : labels.lighter}</p></div>`;
 }
 
 export function pePanel(text, data, state) {

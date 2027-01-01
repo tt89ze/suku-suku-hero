@@ -75,7 +75,7 @@ export function heroSvg(hero, { mascot = false, icon = false, plump = 0 } = {}) 
     ? '<path fill="#f48d70" d="M68 163Q44 167 32 199T9 241Q41 253 75 226H132Q169 258 191 241Q173 216 160 197T132 163Z"/>'
     : '<ellipse cx="100" cy="285" rx="64" ry="8" fill="#406a4f" opacity=".15" stroke="none"/>';
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${icon ? '24 24 152 145' : '0 12 200 289'}" aria-hidden="true">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${icon ? '24 24 152 145' : '0 12 200 289'}"${plump && !icon ? ' overflow="visible"' : ''} aria-hidden="true">
     <g stroke="${stroke}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
       ${art}
       ${wide(0.8)}
