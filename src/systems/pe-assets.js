@@ -1,5 +1,5 @@
 import { SCENE } from '../scenes/navigation.js';
-import playground from '../art/pe/playground.svg?no-inline';
+import playground from '../art/pe/playground.webp?no-inline';
 import tree from '../art/pe/tree.svg?no-inline';
 import cloud from '../art/pe/cloud.svg?no-inline';
 

@@ -476,3 +476,7 @@ Before each level a family member, the teacher or friends walk in and invite the
 - Artwork has top-lit shading; screens have raised panels, a tilted road map, scene transitions and confetti (src/styles/depth.css, src/systems/depth.js).
 - Skipping shows a shrinking ring that turns green when it is time to jump.
 - Each sometimes food visibly rounds the hero in the mirror; level 3 can be replayed after passing.
+
+## Raster backgrounds
+
+The eight scene backgrounds are shipped as 2400px-wide WebP pictures (quality 80, about 15-60 KB each) with paper grain and soft light. Their SVG files are the editable originals; run `node scripts/render-backgrounds.mjs` after changing one (needs Microsoft Edge and ffmpeg). Characters, food and interface art stay as SVG.

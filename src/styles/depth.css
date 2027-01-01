@@ -226,3 +226,6 @@ html[lang="zh-CN"] body[data-replay]::after { content: "🔁 重玩 · 星星不
 .pe-body svg { display: block; height: clamp(70px, 14dvh, 120px); width: auto; margin-inline: auto; }
 .pe-body > span { font-size: 1.6rem; }
 .pe-body p { width: 100%; margin: 0; text-align: center; font-weight: 800; color: #2f7d50; }
+
+/* The classroom wall now has pictures, so the instruction gets its own card */
+.stage .quiz-meta .quiz-guidance { background: #fff9e7f0; border-radius: 12px; padding: 4px 12px; }

@@ -1,6 +1,6 @@
-import garden from '../art/garden.svg?no-inline';
+import garden from '../art/garden.webp?no-inline';
 import plate from '../art/plate.svg?no-inline';
-import studio from '../art/studio.svg?no-inline';
+import studio from '../art/studio.webp?no-inline';
 import { SCENE } from '../scenes/navigation.js';
 
 export const openingAssets = {
