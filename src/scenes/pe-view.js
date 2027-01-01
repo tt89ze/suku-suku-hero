@@ -1,3 +1,4 @@
+import { bodyPoints } from '../systems/progress.js';
 import { icon } from '../art/icons.js';
 import { heroSvg } from '../characters/avatar.js';
 import { heroHandSvg } from '../characters/hero-hand.js';
@@ -26,6 +27,15 @@ export function peInstruction(text, data, result) {
   return labels.welcome;
 }
 
+// Before and after: shows what the jumping did for a hero who ate a lot at breakfast.
+function bodyChange(labels, state) {
+  const { before, after } = bodyPoints(state);
+  if (!before) return '';
+  const figure = (points, name) => `<figure>${heroSvg(state.hero, { plump: Math.min(1, points / 4) })}<figcaption>${name}</figcaption></figure>`;
+  return `<div class="pe-body">${figure(before, labels.bodyBefore)}<span aria-hidden="true">➜</span>${figure(after, labels.bodyAfter)}
+    <p>${after < before ? labels.lighter : labels.jumpMore}</p></div>`;
+}
+
 export function pePanel(text, data, state) {
   const labels = text.pe;
   const session = data.session;
@@ -36,6 +46,7 @@ export function pePanel(text, data, state) {
     if (result.bonus) stats.push([labels.bonus, '+' + result.bonus]);
     return `<section class="pe-card">${sceneHeading(labels.results, 'pe-title')}
       <p class="pe-lead">${peInstruction(text, data, result)}</p>
+      ${bodyChange(labels, state)}
       <dl class="pe-stats results">${stats.map(([name, value]) => `<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')}</dl>
       <p class="pe-lesson">${labels.lesson} ${labels.realPlay}</p>
       <div class="pe-actions">

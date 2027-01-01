@@ -64,3 +64,13 @@ test('ball games stop when energy is full and sometimes foods change the body', 
   const full = { ...createPeSession('c', 100), jumps: 5, elapsed: 6000 };
   assert.equal(peFrame(full).finished, true);
 });
+
+test('good jumps in today\'s PE class make a heavy hero lighter', async () => {
+  const { bodyPoints } = await import('../src/systems/progress.js');
+  const state = { journey: { id: 'a' }, breakfast: { last: { bites: Array(8).fill('rice') } } };
+  assert.deepEqual(bodyPoints(state), { before: 3, after: 3 });
+  state.pe = { journey: 'a', last: { jumps: 10 } };
+  assert.deepEqual(bodyPoints(state), { before: 3, after: 1 });
+  state.pe.journey = 'old';
+  assert.equal(bodyPoints(state).after, 3);
+});

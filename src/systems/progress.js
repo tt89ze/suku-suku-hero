@@ -14,3 +14,12 @@ export function levelProgress(state) {
   const done = [breakfast, quiz, pe, ...adventureLevels.map(level => Boolean(state.levels?.[level]))];
   return { done, next: done.indexOf(false) + 1 };
 }
+
+// Every five good jumps in today's PE class takes away one point of roundness. A game rule, not a medical formula.
+export function bodyPoints(state) {
+  const pe = state.pe && state.pe.journey === state.journey?.id ? state.pe.last : undefined;
+  const before = heaviness(state.breakfast?.last?.bites);
+  return { before, after: Math.max(0, before - Math.floor((pe?.jumps ?? 0) / 5)) };
+}
+
+export const bodyPlump = state => Math.min(1, bodyPoints(state).after / 4);

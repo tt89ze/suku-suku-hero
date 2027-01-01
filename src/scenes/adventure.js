@@ -4,7 +4,7 @@ import { button, sceneHeading } from '../components/game-ui.js';
 import { adventureLevels, mapIcons, plateSections } from '../data/adventure.js';
 import { foodById } from '../data/breakfast-foods.js';
 import { breakfastRules } from '../data/breakfast-rules.js';
-import { heaviness, plumpness } from '../systems/breakfast.js';
+import { heaviness } from '../systems/breakfast.js';
 import { quizMode, quizStats } from '../systems/quiz.js';
 import { createRound, finishLevel, flipCard, isUnlocked, placeFood, sortItem } from '../systems/adventure.js';
 import { beginJourney } from '../systems/journey.js';
@@ -12,7 +12,7 @@ import { starBalance } from '../systems/pe.js';
 import { SCENE } from './navigation.js';
 import { playLevelIntro } from './level-intro.js';
 import { playLevelStory } from './level-story.js';
-import { levelProgress } from '../systems/progress.js';
+import { bodyPlump, levelProgress } from '../systems/progress.js';
 import { narrate, stopNarration } from '../systems/narration.js';
 import { mapArt, mapSize, mapStops } from './map-art.js';
 import { picture } from './breakfast-view.js';
@@ -34,7 +34,7 @@ export function installAdventure({ navigation, state, persist, stage, assets, au
     ];
     const strong = meters[0][1] >= 0.6 && meters[1][1] >= 0.5;
     return `<section class="hero-card${strong ? ' strong' : ''}">
-      <div class="hero-card-art">${heroSvg(state.hero, { plump: plumpness(meal?.bites) })}</div>
+      <div class="hero-card-art">${heroSvg(state.hero, { plump: bodyPlump(state) })}</div>
       <div class="hero-card-info"><h2>${t.hero}</h2>
         ${meters.map(([name, value]) => `<label>${name}<meter min="0" max="1" value="${value}"></meter></label>`).join('')}
         <p>${strong ? t.strong : t.growing}</p></div></section>`;
@@ -66,7 +66,7 @@ export function installAdventure({ navigation, state, persist, stage, assets, au
         // Each stop sits on the road in both the wide and the tall picture.
         const place = ['wide', 'tall'].map(shape => `--${shape}-x:${mapStops[shape][i][0] / mapSize[shape][0] * 100}%;--${shape}-y:${mapStops[shape][i][1] / mapSize[shape][1] * 100}%`).join(';');
         return `<li class="${done ? 'done' : open ? 'open' : 'locked'}${current ? ' current' : ''}${data.unlock === level ? ' unlocking' : ''}" style="${place}">
-          ${current ? `<span class="road-hero" aria-hidden="true">${heroSvg(state.hero, { plump: plumpness(state.breakfast?.last?.bites) })}</span>` : ''}
+          ${current ? `<span class="road-hero" aria-hidden="true">${heroSvg(state.hero, { plump: bodyPlump(state) })}</span>` : ''}
           <button type="button" data-adventure-level="${level}" aria-label="${t.level(level)} ${name} · ${status}"${open ? '' : ' disabled'}>
             <span class="stop-icon stop-${level}" aria-hidden="true">${done ? '⭐' : open ? mapIcons[i] : '🔒'}</span><b aria-hidden="true">${level}</b>
           </button><strong>${name}</strong></li>`;

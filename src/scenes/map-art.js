@@ -51,7 +51,7 @@ export function mapArt(shape) {
   const stops = mapStops[shape];
   const art = scenery[shape];
   const path = road([[stops[0][0], stops[0][1] + 60], ...stops]);
-  return `<svg class="map-art ${shape}" viewBox="0 0 ${width} ${height}" aria-hidden="true">
+  return `<svg class="map-art ${shape}" viewBox="0 0 ${width} ${height}"${shape === 'tall' ? ' preserveAspectRatio="none"' : ''} aria-hidden="true">
     <rect width="${width}" height="${height}" fill="#8fd06a"/>
     <path d="M0 ${height * .3}q${width * .3}-70 ${width * .55} 10t${width * .45}-30V0H0z" fill="#82c65f"/>
     <path d="${art.river}" fill="none" stroke="#e9d9a0" stroke-width="66"/>
