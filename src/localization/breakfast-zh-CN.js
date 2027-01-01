@@ -1,4 +1,7 @@
 export default {
+  bodyChanging: '身体变重了一点', bodyHeavy: '太重、太累了！',
+  tooMuch: '偶尔吃的食物太多啦！身体又重又累。重新吃一次早餐，才能去上学哦。',
+  retry: '重新吃早餐',
   title: '家庭早餐', results: '早餐成绩',
   yourCharacter: '你的角色',
   groups: { grain: '主食', protein: '蛋白质', vegetable: '蔬菜', fruit: '水果', sometimes: '其他', drink: '饮料' },

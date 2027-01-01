@@ -1,11 +1,11 @@
 import { peRules as rules } from '../data/pe-rules.js';
-import { advancePe, createPeSession, finishPe, initialPeEnergy, jumpPe, missPe, pausePe, peFrame, peJourney, starBalance } from '../systems/pe.js';
+import { advancePe, createPeSession, finishPe, initialPeEnergy, jumpPe, missPe, pausePe, peFrame, peJourney } from '../systems/pe.js';
 import { paintPe, peInstruction, peOverlay, pePanel } from './pe-view.js';
 import { SCENE } from './navigation.js';
 
 const sessionId = () => Array.from(crypto.getRandomValues(new Uint32Array(4)), value => value.toString(16).padStart(8, '0')).join('');
 
-export function installPe({ navigation, state, persist, stage, assets, audio, speak, stopSpeech, text }) {
+export function installPe({ navigation, state, persist, stage, assets, audio, speak, stopSpeech, text, openSport }) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const effect = name => audio.effect('pe-' + name, state.audio);
 
@@ -59,6 +59,7 @@ export function installPe({ navigation, state, persist, stage, assets, audio, sp
       data.mode = 'result';
       data.session = undefined;
       data.visual = undefined;
+      stage.classList.remove('pe-missed');
       audio.stopEffects();
       effect('reward');
       refresh('pe-room');
@@ -175,6 +176,8 @@ export function installPe({ navigation, state, persist, stage, assets, audio, sp
         case 'pe-practice': start(true); break;
         case 'pe-start': start(false); break;
         case 'pe-jump': jump(); break;
+        case 'pe-football': openSport('football', { ...data.hero }); break;
+        case 'pe-basketball': openSport('basketball', { ...data.hero }); break;
         case 'pe-pause': interrupt({ manual: true }); break;
         case 'pe-resume':
           if (!data.session?.paused || document.hidden) break;
@@ -196,9 +199,7 @@ export function installPe({ navigation, state, persist, stage, assets, audio, sp
           speak();
           break;
         case 'pe-room':
-          if (!navigation.go(SCENE.REWARD_ROOM, { data: {
-            hero: { ...data.hero }, pe: { ...state.pe.last }, stars: starBalance(state), journey: state.pe.journey,
-          } })) {
+          if (!navigation.go(SCENE.MAP, { data: {} })) {
             data.waiting = true;
             refresh('pe-room');
             speak();
@@ -225,6 +226,7 @@ export function installPe({ navigation, state, persist, stage, assets, audio, sp
     }, { signal });
 
     signal.addEventListener('abort', () => {
+      stage.classList.remove('pe-missed');
       cancelAnimationFrame(request);
       // The last rendered sample is already the last active time observed in this scene.
       pausePe(data.session);

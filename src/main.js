@@ -21,6 +21,7 @@ import { choicePanel, creatorPanel } from './scenes/creator.js';
 import { installBreakfast } from './scenes/breakfast.js';
 import { installClassroom } from './scenes/classroom.js';
 import { installPe } from './scenes/pe.js';
+import { installSport } from './scenes/sport.js';
 import { installRewardRoom } from './scenes/reward-room.js';
 import { installMorningScenes } from './scenes/morning.js';
 import { createSceneNavigator, SCENE } from './scenes/navigation.js';
@@ -127,7 +128,8 @@ navigation.register(SCENE.CREATOR, {
   render: text => creatorPanel(text, category, draft, choosing, creatorDrafts, Boolean(editingFrom)),
 });
 installMorningScenes({ stage, overlay: morningOverlay, navigation, audio, speak, settings: () => state.audio });
-const pe = installPe({ navigation, state, stage, assets, audio, speak, stopSpeech: stopNarration, text: currentText, persist: () => save(state) });
+const openSport = installSport({ navigation, state, stage, audio, text: currentText, persist: () => save(state) });
+const pe = installPe({ openSport, navigation, state, stage, assets, audio, speak, stopSpeech: stopNarration, text: currentText, persist: () => save(state) });
 installAdventure({ navigation, state, stage, assets, audio, speak, text: currentText, persist: (next = state) => save(next) });
 const rewardRoom = installRewardRoom({ navigation, state, stage, assets, audio, speak, text: currentText, persist: save });
 const classroom = installClassroom({ navigation, state, stage, assets, audio, speak, persist: () => save(state), openPe: pe.open });

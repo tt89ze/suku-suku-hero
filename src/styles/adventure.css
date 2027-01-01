@@ -69,3 +69,21 @@
   .memory { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .reward-map { font-size: 1.15rem; font-weight: 800; }
+
+.hero-card { display: flex; justify-content: center; align-items: center; gap: 18px; background: #fff9e7; border: 3px solid #d5bd89; border-radius: 22px; padding: 8px 18px; }
+.hero-card.strong { border-color: #3f8a5c; box-shadow: 0 0 0 6px #b6e39b88; }
+.hero-card-art svg { height: 170px; width: auto; }
+.hero-card-info { display: grid; gap: 4px; text-align: left; font-weight: 800; }
+.hero-card-info label { display: flex; justify-content: space-between; gap: 10px; }
+.hero-card-info meter { width: 180px; height: 1rem; }
+.road-icon { font-size: 2.2rem; }
+.pitch { position: relative; align-self: center; width: min(100%, 520px); height: 230px; border-radius: 24px; border: 4px solid #a8754c; background: linear-gradient(#bfe6ee 40%, #7fbf6a 40%); overflow: hidden; }
+.pitch.basketball { background: linear-gradient(#f6dcae 55%, #d99a5b 55%); }
+.pitch-target { position: absolute; top: 12px; left: 50%; translate: -50% 0; font-size: 6rem; }
+.pitch-ball { position: absolute; left: 50%; bottom: 10px; translate: -50% 0; font-size: 3.2rem; transition: bottom .5s ease-out, left .5s ease-out; }
+.pitch-ball.right { bottom: 130px; }
+.pitch-ball.wrong { bottom: 90px; left: 12%; }
+.aim { position: relative; align-self: center; width: min(100%, 520px); height: 38px; border-radius: 20px; background: #fff; border: 3px solid #527650; }
+.aim i { position: absolute; top: 0; bottom: 0; background: #8fd179; display: grid; place-content: center; font-style: normal; }
+.aim b { position: absolute; top: -8px; bottom: -8px; width: 10px; translate: -50% 0; background: #b3261e; border-radius: 6px; }
+.sport-shoot { align-self: center; min-width: 240px; min-height: 84px; font-size: 1.8rem; font-weight: 800; border-radius: 24px; border: 4px solid #245c3a; background: #2f7d50; color: #fff; }

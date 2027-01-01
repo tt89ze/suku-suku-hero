@@ -204,3 +204,21 @@ body:has(.stage[data-scene-id^="S"]:not([data-scene="title"])) { padding-bottom:
 .stage.pe-missed .pe-jump { background: #b3261e; }
 /* The board, answer cards and teacher bubble already show what is read aloud. */
 .stage[data-scene="classroom"] .scene-dialogue { display: none; }
+
+/* Breakfast mirror: first-person table with the hero's body shown beside it. */
+.stage[data-scene="breakfast"] .copy { width: min(100%, 1500px); }
+.stage[data-scene="breakfast"] .meal-layout { grid-template: "caption mirror" auto "family mirror" minmax(112px, 1fr) "play mirror" auto / minmax(0, 1fr) minmax(150px, .3fr); }
+.meal-mirror { grid-area: mirror; align-self: center; margin: 0; display: grid; justify-items: center; gap: 8px; padding: 10px; background: #fff9e7e6; border: 6px solid #9b613f; border-radius: 120px 120px 20px 20px; }
+.meal-mirror svg { width: min(100%, 260px); height: auto; max-height: 55dvh; }
+.meal-mirror figcaption { font-weight: 800; text-align: center; }
+.meal-mirror.heavier { background: #ffe9d6; }
+.meal-mirror.sleepy .hero-eyes { transform: scaleY(.35); transform-box: fill-box; transform-origin: center; }
+.meal-tired svg { height: 150px; }
+@media (max-width: 760px) {
+  .stage[data-scene="breakfast"] .meal-layout { grid-template: "caption caption" auto "family mirror" 150px "play play" auto / minmax(0, 1fr) 110px; }
+  .meal-mirror { padding: 4px; border-width: 3px; }
+  .meal-mirror svg { height: 105px; }
+  .meal-mirror figcaption { font-size: .7rem; }
+}
+.pe-field:not([data-pe-mode="playing"], [data-pe-mode="practice"]) .pe-hero { display: none; }
+.pe-actions { flex-wrap: wrap; justify-content: center; }

@@ -31,7 +31,7 @@ export function pePanel(text, data, state) {
   const session = data.session;
   if (data.mode === 'result') {
     const result = state.pe.last;
-    const stats = [[labels.score, result.jumps], [labels.energy, result.energy], [labels.reward, '+' + result.reward],
+    const stats = [[result.sport ? labels.points : labels.score, result.jumps], [labels.energy, result.energy], [labels.reward, '+' + result.reward],
       [labels.balance, starBalance(state)]];
     if (result.bonus) stats.push([labels.bonus, '+' + result.bonus]);
     return `<section class="pe-card">${sceneHeading(labels.results, 'pe-title')}
@@ -50,6 +50,8 @@ export function pePanel(text, data, state) {
       <div class="pe-actions">
         ${button({ action: 'pe-practice', label: data.mode === 'practiceDone' ? labels.practiceAgain : labels.practice })}
         ${button({ action: 'pe-start', label: labels.start, variant: 'primary', trailing: 'arrow' })}
+        ${button({ action: 'pe-football', label: '⚽ ' + labels.football })}
+        ${button({ action: 'pe-basketball', label: '🏀 ' + labels.basketball })}
       </div></section>`;
   }
 
@@ -92,7 +94,10 @@ export function peOverlay(data, assets) {
 
 export function paintPe(stage, data, labels) {
   const session = data.session;
-  if (!session) return;
+  if (!session) {
+    stage.classList?.remove('pe-missed');
+    return;
+  }
   const frame = peFrame(session);
   const field = stage.querySelector('.pe-field');
   if (!field) return;

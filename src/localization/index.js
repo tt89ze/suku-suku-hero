@@ -10,9 +10,10 @@ import rewardEn from './reward-en.js';
 import rewardZh from './reward-zh-CN.js';
 import adventureEn from './adventure-en.js';
 import adventureZh from './adventure-zh-CN.js';
+import { sportEn, sportZh } from './sport.js';
 import { refineEn, refineZh } from './refine.js';
 
 export const messages = {
-  en: { ...en, breakfast: breakfastEn, quiz: quizEn, pe: peEn, reward: rewardEn, refine: refineEn, adventure: adventureEn, locale: 'en' },
-  'zh-CN': { ...zhCN, breakfast: breakfastZh, quiz: quizZh, pe: peZh, reward: rewardZh, refine: refineZh, adventure: adventureZh, locale: 'zh-CN' },
+  en: { ...en, breakfast: breakfastEn, quiz: quizEn, pe: peEn, reward: rewardEn, refine: refineEn, adventure: adventureEn, sport: sportEn, locale: 'en' },
+  'zh-CN': { ...zhCN, breakfast: breakfastZh, quiz: quizZh, pe: peZh, reward: rewardZh, refine: refineZh, adventure: adventureZh, sport: sportZh, locale: 'zh-CN' },
 };

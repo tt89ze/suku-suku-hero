@@ -18,7 +18,7 @@ export default {
   results: 'PE results', reward: 'PE stars earned', bonus: 'Journey bonus', balance: 'Star balance',
   praise: 'Great effort, hero! Moving and playing every day helps keep our bodies healthy!',
   praiseFull: 'Wow, you are so strong! Your energy is full again!',
-  replay: 'Play PE again', room: 'Continue to Reward Room',
+  replay: 'Play PE again', room: 'See my road map', points: 'Points', football: 'Football', basketball: 'Basketball',
   waiting: 'The Reward Room is coming in the next update. Your results and stars are saved.',
   coach: 'PE coach',
 };

@@ -74,7 +74,7 @@ test('S5–S7 render the saved hero hands in first person beside the same gamepl
         const meal = { ...newMeal('saved-hero'),
           bites: count === 10 ? [...Array(9).fill('rice'), 'greens'] : Array(count).fill('rice') };
         const view = breakfastPanel(text, meal, { group: 'vegetable', phase: 'idle', notice }, hero, assets);
-        assert.ok(!view.includes(fullBody));
+        assert.match(view, /class="meal-mirror/);
         assert.ok(view.includes(heroHandSvg(hero)));
         if (mood) assert.ok(view.includes(mood));
         assert.match(view, /data-caption-slot/);

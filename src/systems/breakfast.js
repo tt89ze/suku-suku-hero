@@ -9,6 +9,13 @@ export function newMeal(id) {
   return { id, bites: [], pending: null, drink: null };
 }
 
+// Sweets, fried snacks and sugary drinks in a meal.
+export function junkCount(bites = []) {
+  return bites.filter(id => foodById[id]?.group === 'sometimes' || id === 'soda' || id === 'chocolate-milk').length;
+}
+
+export const plumpness = bites => Math.min(1, junkCount(bites) / 6);
+
 export function mealStats(bites) {
   let streak = 0;
   const portions = Object.fromEntries(plateGroups.map(group => [group, 0]));

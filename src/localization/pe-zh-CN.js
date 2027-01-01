@@ -18,7 +18,7 @@ export default {
   results: '体育课成绩', reward: '体育课获得的星星', bonus: '旅程奖励', balance: '星星余额',
   praise: '真棒，小英雄！每天运动和玩耍，有助于保持身体健康！',
   praiseFull: '哇，你好棒！你的能量满格啦！',
-  replay: '再玩一次体育课', room: '前往奖励室',
+  replay: '再玩一次体育课', room: '看我的关卡地图', points: '得分', football: '踢足球', basketball: '投篮球',
   waiting: '奖励室将在下次更新开放。你的成绩和星星已经保存。',
   coach: '体育教练',
 };

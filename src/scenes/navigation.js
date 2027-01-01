@@ -17,6 +17,7 @@ export const SCENE = Object.freeze({
   MARKET: 'S15',
   PLATE: 'S16',
   MEMORY: 'S17',
+  SPORT: 'S18',
 });
 
 export function createSceneNavigator({ beforeLeave, render, afterEnter }) {

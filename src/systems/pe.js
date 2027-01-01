@@ -22,7 +22,8 @@ export function peFrame(session) {
   const ropeTime = Math.max(0, active - session.ropeStart);
   const phase = ropeTime % rules.cycle;
   const cycle = Math.floor(ropeTime / rules.cycle);
-  const finished = active >= duration;
+  const full = !session.practice && session.jumps >= rules.goalJumps && session.energy >= rules.energyMax;
+  const finished = active >= duration || full;
   const ready = session.elapsed >= countdown && !finished;
   const available = ready && !session.paused && phase >= rules.ground - rules.tolerance &&
     phase <= rules.ground + rules.tolerance && session.lastCycle !== cycle && session.elapsed >= session.lockUntil;
@@ -65,6 +66,38 @@ export function jumpPe(session) {
   }
   missPe(session);
   return 'miss';
+}
+
+// Football and basketball: press when the moving marker is inside the zone.
+export const shotLimit = 6;
+const zones = { football: [[0.08, 0.38], [0.62, 0.92], [0.35, 0.65]], basketball: [[0.36, 0.64]] };
+export const zoneFor = (sport, shots) => zones[sport][shots % zones[sport].length];
+export const createShootout = energy => ({ shots: 0, hits: 0, energy, done: false });
+
+export function shoot(game, sport, position) {
+  if (game.done) return;
+  const [from, to] = zoneFor(sport, game.shots);
+  const right = position >= from && position <= to;
+  game.shots += 1;
+  if (right) {
+    game.hits += 1;
+    game.energy = Math.min(rules.energyMax, game.energy + rules.recovery);
+  }
+  game.done = game.shots === shotLimit || (game.hits >= 3 && game.energy === rules.energyMax);
+  return right ? 'right' : 'wrong';
+}
+
+export function finishSport(state, sport, game, id) {
+  const progress = state.pe;
+  if (!progress || !game.done || progress.last?.id === id) return;
+  const bonus = !progress.bonusAwarded && Boolean(progress.journey && progress.journey === peJourney(state)) ? rules.bonus : 0;
+  const reward = peReward(game.hits * 2);
+  state.pe = {
+    ...progress, active: null, bonusAwarded: progress.bonusAwarded || bonus > 0,
+    earnedStars: progress.earnedStars + reward,
+    last: { id, sport, jumps: game.hits * 2, energy: game.energy, reward, bonus },
+  };
+  return state.pe.last;
 }
 
 export function peReward(jumps) {
@@ -113,6 +146,7 @@ export function restorePe(raw, journey) {
     Number.isInteger(value.jumps) && number(value.jumps, 0, maxJumps) && number(value.energy, rules.energyMin, rules.energyMax);
   const last = valid(raw.last) && raw.last.reward === peReward(raw.last.jumps) &&
     [0, rules.bonus].includes(raw.last.bonus) ? {
+      ...(Object.hasOwn(zones, raw.last.sport) && { sport: raw.last.sport }),
       id: raw.last.id, jumps: raw.last.jumps, energy: raw.last.energy, reward: raw.last.reward, bonus: raw.last.bonus,
     } : null;
   const saved = raw.active;

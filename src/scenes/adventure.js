@@ -1,7 +1,10 @@
+import { heroSvg } from '../characters/avatar.js';
 import { heroHandSvg } from '../characters/hero-hand.js';
 import { button, sceneHeading } from '../components/game-ui.js';
 import { adventureLevels, mapIcons, plateSections } from '../data/adventure.js';
 import { foodById } from '../data/breakfast-foods.js';
+import { junkCount, plumpness } from '../systems/breakfast.js';
+import { quizStats } from '../systems/quiz.js';
 import { createRound, finishLevel, flipCard, isUnlocked, placeFood, sortItem } from '../systems/adventure.js';
 import { beginJourney } from '../systems/journey.js';
 import { starBalance } from '../systems/pe.js';
@@ -15,6 +18,21 @@ export function installAdventure({ navigation, state, persist, stage, assets, au
   const effect = name => audio.effect(name, state.audio);
   const openMap = () => navigation.go(SCENE.MAP, { data: {} });
 
+  function heroCard(t) {
+    const meal = state.breakfast?.last;
+    const meters = [
+      [t.food, Math.max(0, (meal?.rating ?? 0) / 3 - junkCount(meal?.bites) / 10)],
+      [t.move, Math.min(1, (state.pe?.last?.jumps ?? 0) / 10)],
+      [t.brain, state.quiz ? quizStats(state.quiz).correct / 5 : 0],
+    ];
+    const strong = meters[0][1] >= 0.6 && meters[1][1] >= 0.5;
+    return `<section class="hero-card${strong ? ' strong' : ''}">
+      <div class="hero-card-art">${heroSvg(state.hero, { plump: plumpness(meal?.bites) })}</div>
+      <div class="hero-card-info"><h2>${t.hero}</h2>
+        ${meters.map(([name, value]) => `<label>${name}<meter min="0" max="1" value="${value}"></meter></label>`).join('')}
+        <p>${strong ? t.strong : t.growing}</p></div></section>`;
+  }
+
   function mapPanel(labels) {
     const t = labels.adventure;
     const finished = adventureLevels.every(level => state.levels?.[level]);
@@ -22,6 +40,7 @@ export function installAdventure({ navigation, state, persist, stage, assets, au
       <div class="adventure-top">${sceneHeading(t.map)}<span class="adventure-score">⭐ ${starBalance(state)}</span></div>
       <div data-caption-slot></div>
       ${finished ? `<p class="adventure-banner">🏆 ${t.allDone}</p>` : ''}
+      ${heroCard(t)}
       <ol class="road">${t.names.map((name, i) => {
         const level = i + 1;
         const done = level < 4 || Boolean(state.levels?.[level]);

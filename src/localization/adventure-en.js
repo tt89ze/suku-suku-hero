@@ -1,4 +1,5 @@
 export default {
+  hero: 'My hero', food: 'Healthy food', move: 'Strength', brain: 'Smart', strong: 'Strong and healthy! 💪', growing: 'Keep eating well and moving to grow strong!',
   map: 'Road map', mapLine: 'Look at your road map, hero! Pick your next adventure.',
   names: ['Family breakfast', 'Classroom quiz', 'Skipping rope', 'Supermarket helper', 'Build a plate', 'Habit match'],
   level: n => `Level ${n}`, done: 'Done', play: 'Play', locked: 'Locked',

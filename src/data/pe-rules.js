@@ -7,6 +7,7 @@ export const peRules = Object.freeze({
   jumpDuration: 440,
   missDuration: 370,
   jumpScore: 1,
+  goalJumps: 5,
   recovery: 10,
   energyMin: 0,
   energyMax: 100,

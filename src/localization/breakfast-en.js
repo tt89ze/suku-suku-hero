@@ -1,4 +1,7 @@
 export default {
+  bodyChanging: 'Your body feels heavier', bodyHeavy: 'Too heavy and tired!',
+  tooMuch: 'Too many sometimes foods! Your body feels heavy and tired. Eat breakfast again to go to school.',
+  retry: 'Try breakfast again',
   title: 'Family breakfast', results: 'Breakfast results',
   yourCharacter: 'Your character',
   groups: { grain: 'Grains', protein: 'Protein', vegetable: 'Veggies', fruit: 'Fruit', sometimes: 'Others', drink: 'Drinks' },

@@ -1,9 +1,10 @@
 import { icon } from '../art/icons.js';
+import { heroSvg } from '../characters/avatar.js';
 import { heroHandSvg } from '../characters/hero-hand.js';
 import { button, sceneHeading } from '../components/game-ui.js';
 import { foodById, foodGroups, foods, plateGroups } from '../data/breakfast-foods.js';
 import { breakfastRules } from '../data/breakfast-rules.js';
-import { canEat, hasRecoveryBite, mealEnergy, mealStats, platePortions } from '../systems/breakfast.js';
+import { canEat, hasRecoveryBite, junkCount, plumpness, mealEnergy, mealStats, platePortions } from '../systems/breakfast.js';
 
 export function picture(id, assets, label = '') {
   const image = assets.get(id);
@@ -69,6 +70,11 @@ export function breakfastPanel(text, meal, ui, hero, assets) {
   <div class="meal-layout">
   <div class="meal-caption" data-caption-slot></div>
   <div class="meal-family" aria-hidden="true"></div>
+  <figure class="meal-mirror ${mood}${junkCount(meal.bites) ? ' heavier' : ''}">
+    ${heroSvg(hero, { plump: plumpness(meal.bites) })}
+    <figcaption>${junkCount(meal.bites) >= breakfastRules.junkLimit ? labels.bodyHeavy
+      : junkCount(meal.bites) ? labels.bodyChanging : labels.yourCharacter}</figcaption>
+  </figure>
   <div class="meal-play">
   <div class="meal-artwork ${mood} ${ui.phase}">
     ${foodCatalogue(text, meal, ui, assets, stats.streak)}
@@ -107,13 +113,15 @@ export function breakfastPanel(text, meal, ui, hero, assets) {
 
 export function resultsPanel(text, receipt, balance, ui, assets, hero) {
   const labels = text.breakfast;
+  const retry = junkCount(receipt.bites) >= breakfastRules.junkLimit;
   return `<div class="result-header">
     <div class="meal-head">${sceneHeading(labels.results)}</div>
     <div class="meal-rating" aria-label="${labels.rating}: ${receipt.rating}/3">
       ${[1, 2, 3].map(star => `<span class="${star <= receipt.rating ? 'filled' : ''}">${icon('star')}</span>`).join('')}
       <strong>${receipt.rating}/3</strong>
     </div>
-    <p class="meal-feedback">${labels.feedback[receipt.rating]}</p>
+    <p class="meal-feedback">${retry ? labels.tooMuch : labels.feedback[receipt.rating]}</p>
+    ${retry ? `<div class="meal-tired">${heroSvg(hero, { plump: plumpness(receipt.bites) })}</div>` : ''}
     <div class="result-reward"><strong>+${receipt.reward} ${labels.reward}</strong><span>${labels.total} <b>${balance}</b></span></div>
     </div>
     ${resultsArtwork(text, receipt, ui, assets, hero)}
@@ -122,8 +130,8 @@ export function resultsPanel(text, receipt, balance, ui, assets, hero) {
       <p class="score-note">${labels.scoring}</p>
       <div class="result-actions">
         ${button({ action: 'meal-review', label: ui.review ? labels.hideReview : labels.review })}
-        <button class="primary cue-button" data-action="meal-school" data-action-cue>
-          <span class="cue-button-icon">${icon('arrow')}</span>${labels.school}
+        <button class="primary cue-button" data-action="${retry ? 'meal-retry' : 'meal-school'}" data-action-cue>
+          <span class="cue-button-icon">${icon('arrow')}</span>${retry ? labels.retry : labels.school}
         </button>
       </div>
     </div>`;

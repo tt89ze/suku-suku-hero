@@ -456,3 +456,5 @@ The computer running Docker and ngrok must stay on. The backend stores no names,
 ## Levels 4-6 and road map
 
 After the Reward Room, the Road map opens three more levels: Supermarket helper (4), Build a plate (5) and Habit match (6). Only the best result of each level counts. Gameplay is first person. Missed or mistimed jumps in a scored PE round now remove one jump. Narration uses a different voice and pitch per speaker and reads each automatic line once per visit; voice quality depends on the browser (Microsoft Edge offers the most natural voices).
+
+PE also offers football and basketball, and a round ends as soon as energy is full (skipping needs at least 5 jumps). Breakfast shows the hero in a mirror; 4 or more sweets, fried snacks or sugary drinks means breakfast must be tried again before school. The road map opens after PE and shows the hero's progress.
