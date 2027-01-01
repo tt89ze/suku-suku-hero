@@ -9,6 +9,6 @@ export default {
   correctAnswer: 'Answer', next: 'Next question', results: 'See my results',
   completion: 'Quiz complete!', encouragement: 'Well done, hero! You learned so many healthy habits today!',
   correctCount: 'Correct answers', completed: 'Questions completed', earned: 'Quiz stars earned',
-  balance: 'Star balance', continue: 'Continue to PE',
+  balance: 'Star balance', continue: 'See my road map',
   choose: 'Choose one answer.',
 };

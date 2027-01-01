@@ -1,3 +1,4 @@
+import { newMeal } from './systems/breakfast.js';
 import './styles/game.css';
 import './styles/morning.css';
 import './styles/breakfast.css';
@@ -129,12 +130,27 @@ navigation.register(SCENE.CREATOR, {
 });
 installMorningScenes({ stage, overlay: morningOverlay, navigation, audio, speak, settings: () => state.audio });
 const openSport = installSport({ navigation, state, stage, audio, text: currentText, persist: () => save(state) });
+const openMap = () => navigation.go(SCENE.MAP, { data: {} });
+// Levels 1 to 3 are the school day; levels 4 to 6 are installed with the road map.
+function openStoryLevel(level) {
+  const hero = { ...state.hero };
+  if (level === 2) classroom.open({ hero, breakfast: state.breakfast.last });
+  else if (level === 3) pe.open(hero);
+  else {
+    // A finished breakfast that still needs another try starts again.
+    if (!state.breakfast?.active && state.breakfast?.last) {
+      state.breakfast = { last: null, earnedStars: 0, active: newMeal(state.journey.id) };
+      save(state);
+    }
+    if (!resumeBreakfast()) navigation.go(SCENE.BREAKFAST, { data: { hero } });
+  }
+}
 const pe = installPe({ openSport, navigation, state, stage, assets, audio, speak, stopSpeech: stopNarration, text: currentText, persist: () => save(state) });
-installAdventure({ navigation, state, stage, assets, audio, speak, text: currentText, persist: (next = state) => save(next) });
+installAdventure({ navigation, state, stage, assets, audio, speak, text: currentText, persist: (next = state) => save(next), openLevel: level => openStoryLevel(level) });
 const rewardRoom = installRewardRoom({ navigation, state, stage, assets, audio, speak, text: currentText, persist: save });
-const classroom = installClassroom({ navigation, state, stage, assets, audio, speak, persist: () => save(state), openPe: pe.open });
+const classroom = installClassroom({ navigation, state, stage, assets, audio, speak, persist: () => save(state), openPe: openMap });
 const resumeBreakfast = installBreakfast({
-  navigation, state, stage, assets, audio, speak, persist: () => save(state), openClassroom: classroom.open,
+  navigation, state, stage, assets, audio, speak, persist: () => save(state), openClassroom: openMap,
 });
 
 function currentText() {
@@ -291,6 +307,11 @@ app.addEventListener('click', event => {
 
   switch (action) {
     case 'continue':
+      // Once breakfast has started, the road map is where the child carries on.
+      if (state.breakfast?.active || state.breakfast?.last) {
+        openMap();
+        break;
+      }
       if (rewardRoom.resume() || pe.resume() || classroom.resume() || resumeBreakfast()) break;
       if (state.created) {
         navigation.go(state.journey.morningScene, { data: { hero: { ...state.hero } } });

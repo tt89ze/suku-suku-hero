@@ -208,6 +208,12 @@ export function installPe({ navigation, state, persist, stage, assets, audio, sp
       }
     }, { signal });
 
+    // Looking around: the view follows the mouse, or a finger dragged across the screen.
+    window.addEventListener('pointermove', event => {
+      if (motion.matches) return;
+      stage.style.setProperty('--look-x', (event.clientX / innerWidth).toFixed(3));
+      stage.style.setProperty('--look-y', (event.clientY / innerHeight).toFixed(3));
+    }, { signal });
     window.addEventListener('keydown', event => {
       if (!data.session || data.session.paused || event.code !== 'Space' || event.ctrlKey || event.metaKey ||
         event.altKey || event.shiftKey || event.isComposing || !(event.target instanceof Element) ||
@@ -227,6 +233,8 @@ export function installPe({ navigation, state, persist, stage, assets, audio, sp
 
     signal.addEventListener('abort', () => {
       stage.classList.remove('pe-missed');
+      stage.style.removeProperty('--look-x');
+      stage.style.removeProperty('--look-y');
       cancelAnimationFrame(request);
       // The last rendered sample is already the last active time observed in this scene.
       pausePe(data.session);

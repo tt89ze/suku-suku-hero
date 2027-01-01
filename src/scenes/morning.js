@@ -94,7 +94,7 @@ export function installMorningScenes({ stage, overlay, navigation, audio, speak,
               break;
             case 'table':
               move('arriving', target, 'wake-chime', 380, () => {
-                if (!go(SCENE.BREAKFAST, data)) {
+                if (!go(SCENE.MAP, {})) {
                   data.step = 'arrived';
                   navigation.refresh();
                   stage.querySelector('[data-action=home]').focus();

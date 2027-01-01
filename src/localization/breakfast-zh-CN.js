@@ -20,7 +20,7 @@ export default {
   optionalBite: '可以多吃一口蔬菜或水果', extraBite: n => `吃了 ${n} 口（含额外一口）`,
   lowHint: '选一种蔬菜或水果吧。', recoveryHint: '蔬菜和水果占餐盘的一半！',
   plateActual: '你吃过的食物', pending: '盘子里的食物', eaten: '已经吃过',
-  review: '回顾我的早餐', hideReview: '收起回顾', school: '去学校',
+  review: '回顾我的早餐', hideReview: '收起回顾', school: '看我的关卡地图',
   reward: '获得的星星', rating: '餐盘评分', total: '星星余额', emptyPlate: '这次还没有吃过食物。',
   scoring: '游戏星级按主要食物组评分。图示是马来西亚健康餐盘指南。',
   feedback: {

@@ -133,3 +133,19 @@ button.pe-jump[aria-disabled="true"] { background: #526d58; cursor: default; tra
   .pe-feedback { min-height: 1.2em; font-size: .79rem; }
 }
 @media (prefers-reduced-motion: reduce) { .pe-field * { animation: none !important; } }
+
+/* First person: the child holds the rope; friends watch from the sides. */
+.stage[data-scene="pe"] { touch-action: none; }
+.stage[data-scene="pe"] .art { background-size: 130% 118%; background-position: calc(var(--look-x, .5) * 100%) calc(var(--look-y, .5) * 100%); }
+.pe-clouds, .pe-trees, .pe-classmates { translate: calc((.5 - var(--look-x, .5)) * 30cqw) calc((.5 - var(--look-y, .5)) * 18cqh + var(--pe-bob, 0cqh)); }
+.pe-field { --grip-y: 55%; --feet-y: 90%; }
+.pe-field:not([data-pe-mode="playing"], [data-pe-mode="practice"]) { --grip-y: 40%; --feet-y: 56%; }
+.pe-turner { left: 4%; width: min(17%, 19cqh, 160px); transform: translate(0, -64%); }
+.pe-turner + .pe-turner { left: auto; right: 4%; transform: translate(0, -64%); }
+.pe-hand { bottom: 1cqh; }
+.pe-hand.left { left: calc(17% - min(12%, 11.5cqh, 88px)); }
+.pe-hand.right { right: calc(17% - min(12%, 11.5cqh, 88px)); }
+.pe-field[data-pe-mode="playing"] .pe-hero, .pe-field[data-pe-mode="practice"] .pe-hero { width: min(22%, 17cqh, 150px); }
+.pe-jump-wrap { position: relative; z-index: 5; }
+.pe-key-hint { display: none; margin-top: 4px; font-size: .85rem; font-weight: 800; color: #183d30; }
+@media (hover: hover) and (pointer: fine) { .pe-key-hint { display: block; } }

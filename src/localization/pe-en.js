@@ -1,4 +1,4 @@
-const tapJump = 'Tap the Jump button when the rope reaches the ground.';
+const tapJump = 'Tap the Jump button when the rope reaches your feet.';
 
 export default {
   title: 'PE class', lead: 'Skip to the rhythm',
@@ -20,5 +20,5 @@ export default {
   praiseFull: 'Wow, you are so strong! Your energy is full again!',
   replay: 'Play PE again', room: 'See my road map', points: 'Points', football: 'Football', basketball: 'Basketball',
   waiting: 'The Reward Room is coming in the next update. Your results and stars are saved.',
-  coach: 'PE coach',
+  coach: 'PE coach', keyHint: '⌨️ Press Space to jump · 🖱️ Move the mouse to look around',
 };

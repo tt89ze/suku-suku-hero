@@ -20,7 +20,7 @@ export default {
   optionalBite: 'One optional recovery bite', extraBite: n => `${n} bites · includes recovery bite`,
   lowHint: 'Choose a vegetable or fruit.', recoveryHint: 'Veggies and fruit fill half the plate!',
   plateActual: 'What you ate', pending: 'On the plate', eaten: 'Already eaten',
-  review: 'Review my bites', hideReview: 'Close review', school: 'Continue to school',
+  review: 'Review my bites', hideReview: 'Close review', school: 'See my road map',
   reward: 'Stars earned', rating: 'Plate rating', total: 'Star balance', emptyPlate: 'No food bites this time.',
   scoring: 'Game stars use the main food groups. The guide shows the healthy plate.',
   feedback: {

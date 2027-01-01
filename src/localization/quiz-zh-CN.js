@@ -9,6 +9,6 @@ export default {
   correctAnswer: '答案', next: '下一题', results: '查看成绩',
   completion: '问答完成！', encouragement: '做得好，小英雄！今天你学会了许多健康的好习惯！',
   correctCount: '答对题数', completed: '完成题数', earned: '问答获得的星星',
-  balance: '星星余额', continue: '继续去上体育课',
+  balance: '星星余额', continue: '看我的关卡地图',
   choose: '选一个答案。',
 };

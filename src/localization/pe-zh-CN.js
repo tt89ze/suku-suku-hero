@@ -1,4 +1,4 @@
-const tapJump = '跳绳碰到地面时，点“跳！”按钮。';
+const tapJump = '绳子到脚边时，点“跳！”按钮。';
 
 export default {
   title: '体育课', lead: '跟着节奏跳绳',
@@ -20,5 +20,5 @@ export default {
   praiseFull: '哇，你好棒！你的能量满格啦！',
   replay: '再玩一次体育课', room: '看我的关卡地图', points: '得分', football: '踢足球', basketball: '投篮球',
   waiting: '奖励室将在下次更新开放。你的成绩和星星已经保存。',
-  coach: '体育教练',
+  coach: '体育教练', keyHint: '⌨️ 按空格键跳 · 🖱️ 移动鼠标看四周',
 };

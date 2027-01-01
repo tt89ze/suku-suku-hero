@@ -3,8 +3,9 @@ import { heroHandSvg } from '../characters/hero-hand.js';
 import { button, sceneHeading } from '../components/game-ui.js';
 import { adventureLevels, mapIcons, plateSections } from '../data/adventure.js';
 import { foodById } from '../data/breakfast-foods.js';
+import { breakfastRules } from '../data/breakfast-rules.js';
 import { junkCount, plumpness } from '../systems/breakfast.js';
-import { quizStats } from '../systems/quiz.js';
+import { quizMode, quizStats } from '../systems/quiz.js';
 import { createRound, finishLevel, flipCard, isUnlocked, placeFood, sortItem } from '../systems/adventure.js';
 import { beginJourney } from '../systems/journey.js';
 import { starBalance } from '../systems/pe.js';
@@ -14,7 +15,8 @@ import { picture } from './breakfast-view.js';
 const habitArt = import.meta.glob('../art/classroom/*.svg', { eager: true, query: '?no-inline', import: 'default' });
 const levelScenes = { 4: SCENE.MARKET, 5: SCENE.PLATE, 6: SCENE.MEMORY };
 
-export function installAdventure({ navigation, state, persist, stage, assets, audio, speak, text }) {
+export function installAdventure({ navigation, state, persist, stage, assets, audio, speak, text, openLevel }) {
+  let announced = 0;
   const effect = name => audio.effect(name, state.audio);
   const openMap = () => navigation.go(SCENE.MAP, { data: {} });
 
@@ -33,9 +35,27 @@ export function installAdventure({ navigation, state, persist, stage, assets, au
         <p>${strong ? t.strong : t.growing}</p></div></section>`;
   }
 
-  function mapPanel(labels) {
+  // Which of the six levels are finished today, and which one is open now.
+  function progress() {
+    const id = state.journey?.id;
+    const meal = state.breakfast?.last;
+    const pe = Boolean(state.pe?.last && state.pe.journey === id);
+    const quiz = pe || Boolean(state.quiz && state.quiz.mealId === id && quizMode(state.quiz) === 'summary');
+    const breakfast = quiz || Boolean(!state.breakfast?.active && meal?.id === id &&
+      junkCount(meal.bites) < breakfastRules.junkLimit);
+    const done = [breakfast, quiz, pe, ...adventureLevels.map(level => Boolean(state.levels?.[level]))];
+    const next = done.indexOf(false) + 1;
+    return { done, next };
+  }
+
+  function mapPanel(labels, data) {
     const t = labels.adventure;
-    const finished = adventureLevels.every(level => state.levels?.[level]);
+    const today = progress();
+    const finished = today.next === 0;
+    if (data.unlock === undefined) {
+      data.unlock = today.next > 1 && today.next !== announced ? today.next : 0;
+      announced = today.next;
+    }
     return `<div class="adventure-board">
       <div class="adventure-top">${sceneHeading(t.map)}<span class="adventure-score">⭐ ${starBalance(state)}</span></div>
       <div data-caption-slot></div>
@@ -43,10 +63,10 @@ export function installAdventure({ navigation, state, persist, stage, assets, au
       ${heroCard(t)}
       <ol class="road">${t.names.map((name, i) => {
         const level = i + 1;
-        const done = level < 4 || Boolean(state.levels?.[level]);
-        const open = level >= 4 && isUnlocked(state, level);
+        const done = today.done[i];
+        const open = level === today.next || (level >= 4 && done);
         const status = done ? `✅ ${t.done}` : open ? t.play : `🔒 ${t.locked}`;
-        return `<li class="${done ? 'done' : open ? 'open' : 'locked'}">
+        return `<li class="${done ? 'done' : open ? 'open' : 'locked'}${data.unlock === level ? ' unlocking' : ''}">
           <button type="button" data-adventure-level="${level}"${open ? '' : ' disabled'}>
             <span class="road-icon" aria-hidden="true">${mapIcons[i]}</span>
             <small>${t.level(level)}</small><strong>${name}</strong><em>${status}</em>
@@ -172,12 +192,15 @@ export function installAdventure({ navigation, state, persist, stage, assets, au
   navigation.register(SCENE.MAP, {
     layout: 'adventure', track: 'reward', instruction: labels => labels.adventure.mapLine,
     render: mapPanel,
-    enter({ signal }) {
+    enter({ data, signal }) {
+      if (data.unlock) effect('quiz-celebrate');
       stage.addEventListener('click', event => {
         const target = event.target.closest('button');
         if (!target) return;
         const level = Number(target.dataset.adventureLevel);
-        if (levelScenes[level] && isUnlocked(state, level)) {
+        if (level >= 1 && level <= 3) {
+          openLevel(level);
+        } else if (levelScenes[level] && isUnlocked(state, level)) {
           navigation.go(levelScenes[level], { data: { hero: { ...state.hero }, round: createRound(level) } });
         } else if (target.dataset.action === 'adventure-room') {
           navigation.go(SCENE.REWARD_ROOM, { data: {} });

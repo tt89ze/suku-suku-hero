@@ -46,6 +46,7 @@ export function pePanel(text, data, state) {
 
   if (!session) {
     return `<section class="pe-card">${sceneHeading(data.mode === 'practiceDone' ? labels.practiceDone : labels.title, 'pe-title')}
+      <p class="pe-key-hint">${labels.keyHint}</p>
       <p class="pe-lead">${data.mode === 'practiceDone' ? labels.groundTip : peInstruction(text, data)}</p>
       <div class="pe-actions">
         ${button({ action: 'pe-practice', label: data.mode === 'practiceDone' ? labels.practiceAgain : labels.practice })}
@@ -76,6 +77,7 @@ export function pePanel(text, data, state) {
     <div class="pe-jump-wrap">
       ${button({ action: 'pe-jump', label: labels.jump, variant: 'primary pe-jump', symbol: 'jump' })}
       <p class="pe-feedback" data-pe="message" role="status"></p>
+      <p class="pe-key-hint">${labels.keyHint}</p>
     </div><p class="pe-field-lesson">${labels.shortLesson}</p>`;
 }
 
@@ -133,5 +135,6 @@ export function paintPe(stage, data, labels) {
   jump.classList.toggle('on-beat', frame.available);
   const disabled = String(session.paused || !frame.ready || session.elapsed < session.lockUntil);
   if (jump.getAttribute('aria-disabled') !== disabled) jump.setAttribute('aria-disabled', disabled);
-  field.style.setProperty('--pe-lift', `${-(data.visual?.lift ?? 0) * 13}cqh`);
+  field.style.setProperty('--pe-lift', `${-(data.visual?.lift ?? 0) * 4}cqh`);
+  field.style.setProperty('--pe-bob', `${(data.visual?.lift ?? 0) * 7}cqh`);
 }
