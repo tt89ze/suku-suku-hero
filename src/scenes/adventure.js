@@ -10,6 +10,7 @@ import { createRound, finishLevel, flipCard, isUnlocked, placeFood, sortItem } f
 import { beginJourney } from '../systems/journey.js';
 import { starBalance } from '../systems/pe.js';
 import { SCENE } from './navigation.js';
+import { playLevelIntro } from './level-intro.js';
 import { mapArt, mapSize, mapStops } from './map-art.js';
 import { picture } from './breakfast-view.js';
 
@@ -74,7 +75,7 @@ export function installAdventure({ navigation, state, persist, stage, assets, au
         return `<li class="${done ? 'done' : open ? 'open' : 'locked'}${current ? ' current' : ''}${data.unlock === level ? ' unlocking' : ''}" style="${place}">
           ${current ? `<span class="road-hero" aria-hidden="true">${heroSvg(state.hero, { plump: plumpness(state.breakfast?.last?.bites) })}</span>` : ''}
           <button type="button" data-adventure-level="${level}" aria-label="${t.level(level)} ${name} · ${status}"${open ? '' : ' disabled'}>
-            <span aria-hidden="true">${done ? '⭐' : open ? mapIcons[i] : '🔒'}</span><b aria-hidden="true">${level}</b>
+            <span class="stop-icon stop-${level}" aria-hidden="true">${done ? '⭐' : open ? mapIcons[i] : '🔒'}</span><b aria-hidden="true">${level}</b>
           </button><strong>${name}</strong></li>`;
       }).join('')}</ol></div>
       <div class="adventure-actions">
@@ -203,10 +204,13 @@ export function installAdventure({ navigation, state, persist, stage, assets, au
         const target = event.target.closest('button');
         if (!target) return;
         const level = Number(target.dataset.adventureLevel);
+        const intro = () => playLevelIntro(level, `${text().adventure.level(level)} · ${text().adventure.names[level - 1]}`);
         if (level >= 1 && level <= 3) {
           openLevel(level);
+          intro();
         } else if (levelScenes[level] && isUnlocked(state, level)) {
           navigation.go(levelScenes[level], { data: { hero: { ...state.hero }, round: createRound(level) } });
+          intro();
         } else if (target.dataset.action === 'adventure-room') {
           navigation.go(SCENE.REWARD_ROOM, { data: {} });
         } else if (target.dataset.action === 'adventure-restart' &&

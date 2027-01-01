@@ -464,3 +464,5 @@ The road map is the hub: it opens after the morning intro, each finished level u
 Football and basketball are drag-and-release games (arrow keys and Space also work) with a moving goalkeeper or hoop. Skipping rope shows only the player's hands.
 
 The road map is drawn as a winding path (wide on landscape screens, tall on portrait ones) with the hero standing at the next level.
+
+Each of the six levels has its own opening animation (tap to skip) and its own moving icon on the map. Both are off when the device asks for reduced motion.
