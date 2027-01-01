@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="120" height="92" viewBox="0 0 120 92">
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="92" viewBox="0 0 120 92"><defs><linearGradient id="lit-fff5df" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#fff7e6"/><stop offset=".55" stop-color="#fff5df"/><stop offset="1" stop-color="#f0e6d2"/></linearGradient><linearGradient id="lit-f6e1b6" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#f8e8c6"/><stop offset=".55" stop-color="#f6e1b6"/><stop offset="1" stop-color="#e7d4ab"/></linearGradient><linearGradient id="lit-e68e70" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#eca78f"/><stop offset=".55" stop-color="#e68e70"/><stop offset="1" stop-color="#bf765d"/></linearGradient><linearGradient id="lit-ffc96f" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#ffd58f"/><stop offset=".55" stop-color="#ffc96f"/><stop offset="1" stop-color="#d4a75c"/></linearGradient><linearGradient id="lit-b47848" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#c59670"/><stop offset=".55" stop-color="#b47848"/><stop offset="1" stop-color="#95643c"/></linearGradient><linearGradient id="lit-754b36" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#937362"/><stop offset=".55" stop-color="#754b36"/><stop offset="1" stop-color="#613e2d"/></linearGradient><linearGradient id="lit-88aa64" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#a2bd86"/><stop offset=".55" stop-color="#88aa64"/><stop offset="1" stop-color="#718d53"/></linearGradient></defs>
   <g fill="none" stroke="#514a3c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
-    <ellipse cx="60" cy="52" rx="49" ry="32" fill="#fff5df"/>
-    <ellipse cx="60" cy="51" rx="41" ry="25" fill="#f6e1b6" stroke="#d6b780" stroke-width="1.6"/>
-    <path d="M27 50q6-14 24-14 10-9 25-3 18-1 20 14 4 14-13 19-13 12-32 5-23 3-24-21Z" fill="#e68e70" stroke="#bf6a50" stroke-width="2"/>
+    <ellipse cx="60" cy="52" rx="49" ry="32" fill="url(#lit-fff5df)"/>
+    <ellipse cx="60" cy="51" rx="41" ry="25" fill="url(#lit-f6e1b6)" stroke="#d6b780" stroke-width="1.6"/>
+    <path d="M27 50q6-14 24-14 10-9 25-3 18-1 20 14 4 14-13 19-13 12-32 5-23 3-24-21Z" fill="url(#lit-e68e70)" stroke="#bf6a50" stroke-width="2"/>
   </g>
   <defs>
     <g id="penne" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M1 5 25 1 33 10 8 16Z" fill="#ffc96f" stroke="#80563a" stroke-width="1.7"/>
+      <path d="M1 5 25 1 33 10 8 16Z" fill="url(#lit-ffc96f)" stroke="#80563a" stroke-width="1.7"/>
       <path d="m5 7 21-4M8 10l20-4M10 13l20-5" fill="none" stroke="#d49350" stroke-width="1.2"/>
-      <ellipse cx="5" cy="10.5" rx="3.2" ry="6.1" transform="rotate(-29 5 10.5)" fill="#b47848" stroke="#80563a" stroke-width="1.3"/>
-      <ellipse cx="5" cy="10.5" rx="1.5" ry="3.6" transform="rotate(-29 5 10.5)" fill="#754b36"/>
+      <ellipse cx="5" cy="10.5" rx="3.2" ry="6.1" transform="rotate(-29 5 10.5)" fill="url(#lit-b47848)" stroke="#80563a" stroke-width="1.3"/>
+      <ellipse cx="5" cy="10.5" rx="1.5" ry="3.6" transform="rotate(-29 5 10.5)" fill="url(#lit-754b36)"/>
     </g>
   </defs>
   <use href="#penne" transform="translate(25 39) rotate(-24)"/>
@@ -17,5 +17,5 @@
   <use href="#penne" transform="translate(32 58) rotate(-8)"/>
   <use href="#penne" transform="translate(58 61) rotate(-29)"/>
   <use href="#penne" transform="translate(43 46) rotate(18)"/>
-  <path d="M61 42q-5-9 1-15 9 3 3 14 9-10 17-6-2 9-15 9" fill="#88aa64" stroke="#547244" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M61 42q-5-9 1-15 9 3 3 14 9-10 17-6-2 9-15 9" fill="url(#lit-88aa64)" stroke="#547244" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

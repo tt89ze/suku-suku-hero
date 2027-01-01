@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 92">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 92"><defs><linearGradient id="lit-f6eddb" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#f8f1e3"/><stop offset=".55" stop-color="#f6eddb"/><stop offset="1" stop-color="#e7dfce"/></linearGradient><linearGradient id="lit-f5c77a" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#f7d397"/><stop offset=".55" stop-color="#f5c77a"/><stop offset="1" stop-color="#cba565"/></linearGradient></defs>
   <g fill="none" stroke="#514a3c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="25" cy="61" r="17" fill="#f6eddb"/><circle cx="94" cy="61" r="17" fill="#f6eddb"/><path d="m25 61 18-26 18 26H25m36 0 24-26H43m51 26L82 24h12m-51 11-5-11m-8 0h16" stroke="#408675" stroke-width="4"/><circle cx="61" cy="61" r="4" fill="#f5c77a"/>
+    <circle cx="25" cy="61" r="17" fill="url(#lit-f6eddb)"/><circle cx="94" cy="61" r="17" fill="url(#lit-f6eddb)"/><path d="m25 61 18-26 18 26H25m36 0 24-26H43m51 26L82 24h12m-51 11-5-11m-8 0h16" stroke="#408675" stroke-width="4"/><circle cx="61" cy="61" r="4" fill="url(#lit-f5c77a)"/>
   </g>
 </svg>

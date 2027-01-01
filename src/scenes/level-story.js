@@ -1,6 +1,6 @@
 // A short invitation before each level: someone walks in, asks the child to join, then the level starts.
 import { heroSvg } from '../characters/avatar.js';
-import mum from '../art/morning/mum.svg?no-inline';
+import mum from '../art/morning/mum-greeting.svg?no-inline';
 import dad from '../art/morning/dad.svg?no-inline';
 import teacher from '../art/classroom/teacher.svg?no-inline';
 

@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="520" height="250" viewBox="0 0 520 250">
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="250" viewBox="0 0 520 250"><defs><linearGradient id="lit-674638" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#886f64"/><stop offset=".55" stop-color="#674638"/><stop offset="1" stop-color="#553a2e"/></linearGradient><linearGradient id="lit-986448" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#af8670"/><stop offset=".55" stop-color="#986448"/><stop offset="1" stop-color="#7e533c"/></linearGradient><linearGradient id="lit-fff4dc" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#fff6e4"/><stop offset=".55" stop-color="#fff4dc"/><stop offset="1" stop-color="#f0e5cf"/></linearGradient><linearGradient id="lit-fffaf0" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#fffbf3"/><stop offset=".55" stop-color="#fffaf0"/><stop offset="1" stop-color="#f0ebe2"/></linearGradient><linearGradient id="lit-f9d970" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#fae18f"/><stop offset=".55" stop-color="#f9d970"/><stop offset="1" stop-color="#eacc69"/></linearGradient></defs>
  <defs><linearGradient id="wood" x2="0" y2="1"><stop stop-color="#b87f60"/><stop offset="1" stop-color="#995e45"/></linearGradient><linearGradient id="quilt" x2="0" y2="1"><stop stop-color="#aed2a4"/><stop offset="1" stop-color="#79ad87"/></linearGradient></defs>
- <ellipse cx="266" cy="221" rx="231" ry="20" fill="#674638" opacity=".2"/>
+ <ellipse cx="266" cy="221" rx="231" ry="20" fill="url(#lit-674638)" opacity=".2"/>
  <g stroke="#694b3a" stroke-width="5" stroke-linejoin="round">
   <path d="M48 220V51q0-26 26-28l105 14q20 3 20 27v140h-26V76L77 63v157z" fill="url(#wood)"/>
-  <path d="M85 202h397l-13 24h-25l1-15H110v17H85z" fill="#986448"/>
-  <path d="m82 101 288-14 113 63q17 12 9 44H84q-9-54-2-93z" fill="#fff4dc"/>
+  <path d="M85 202h397l-13 24h-25l1-15H110v17H85z" fill="url(#lit-986448)"/>
+  <path d="m82 101 288-14 113 63q17 12 9 44H84q-9-54-2-93z" fill="url(#lit-fff4dc)"/>
   <path d="M85 176q190 9 409-8v32H85z" fill="url(#wood)"/>
-  <path d="M84 117q20-22 70-25 35 10 57 38-48 23-119 11z" fill="#fffaf0"/>
+  <path d="M84 117q20-22 70-25 35 10 57 38-48 23-119 11z" fill="url(#lit-fffaf0)"/>
   <path d="m191 109 192-17 105 64 2 29q-59 12-114 4-131-22-212-31z" fill="url(#quilt)"/>
  </g>
  <path d="m240 109-39 51m89-56-24 64m79-64-11 72m52-66 20 79m-214-58q128 20 234 8m-250 9q129 24 284 14" fill="none" stroke="#e5eac8" stroke-width="3" opacity=".8"/>
- <path d="m207 140 8 3 4-6 3 8 8 2-7 4 1 8-6-6-7 4 2-8zm146 12 8 1 4-7 3 8 9 1-6 5 0 8-7-4-7 5 1-9z" fill="#f9d970"/>
+ <path d="m207 140 8 3 4-6 3 8 8 2-7 4 1 8-6-6-7 4 2-8zm146 12 8 1 4-7 3 8 9 1-6 5 0 8-7-4-7 5 1-9z" fill="url(#lit-f9d970)"/>
 </svg>

@@ -75,6 +75,7 @@ export function pePanel(text, data, state) {
       ${labels.ready}<strong data-pe="countdown-number"></strong>
     </p>
     <div class="pe-jump-wrap">
+      <div class="pe-beat" data-pe="beat" aria-hidden="true" hidden><i></i><b></b></div>
       ${button({ action: 'pe-jump', label: labels.jump, variant: 'primary pe-jump', symbol: 'jump' })}
       <p class="pe-feedback" data-pe="message" role="status"></p>
       <p class="pe-key-hint">${labels.keyHint}</p>
@@ -131,6 +132,17 @@ export function paintPe(stage, data, labels) {
   stage.classList?.toggle('pe-missed', missed);
   cue.classList.toggle('on-beat', frame.available);
   field.classList.toggle('paused', session.paused);
+  const beat = find('beat');
+  if (beat?.lastElementChild) {
+    const until = ((rules.ground - frame.phase + rules.cycle) % rules.cycle) / rules.cycle;
+    const landed = session.elapsed < session.lockUntil && feedback?.kind === 'success';
+    beat.hidden = session.paused || !frame.ready;
+    beat.classList.toggle('now', frame.available);
+    beat.classList.toggle('good', landed);
+    beat.style.setProperty('--ring', frame.available || landed ? '1' : (1 + until * 1.6).toFixed(3));
+    const word = landed ? '✓' : frame.available ? labels.jump : labels.watch;
+    if (beat.lastElementChild.textContent !== word) beat.lastElementChild.textContent = word;
+  }
   jump.classList.toggle('on-beat', frame.available);
   const disabled = String(session.paused || !frame.ready || session.elapsed < session.lockUntil);
   if (jump.getAttribute('aria-disabled') !== disabled) jump.setAttribute('aria-disabled', disabled);

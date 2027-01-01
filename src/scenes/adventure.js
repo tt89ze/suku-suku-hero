@@ -69,7 +69,7 @@ export function installAdventure({ navigation, state, persist, stage, assets, au
       <ol class="road">${t.names.map((name, i) => {
         const level = i + 1;
         const done = today.done[i];
-        const open = level === today.next || (level >= 4 && done);
+        const open = level === today.next || (level >= 3 && done);
         const current = level === today.next;
         const status = done ? t.done : open ? t.play : t.locked;
         // Each stop sits on the road in both the wide and the tall picture.

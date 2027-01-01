@@ -14,7 +14,7 @@ export function junkCount(bites = []) {
   return bites.filter(id => foodById[id]?.group === 'sometimes' || id === 'soda' || id === 'chocolate-milk').length;
 }
 
-export const plumpness = bites => Math.min(1, junkCount(bites) / 6);
+export const plumpness = bites => Math.min(1, junkCount(bites) / 4);
 
 export function mealStats(bites) {
   let streak = 0;

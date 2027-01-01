@@ -1,3 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 84">
-  <g stroke="#344941" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M14 61l33-23" stroke="#b39ce2" stroke-width="12"/><path d="m51 13 9 15 17 1-11 13 4 17-16-7-15 9 2-18-13-11 17-4z" fill="#ffd271"/><path d="m47 25 5-5 4 6" fill="none" stroke="#fff0bb"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 84"><defs><linearGradient id="lit-ffd271" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#ffdc90"/><stop offset=".55" stop-color="#ffd271"/><stop offset="1" stop-color="#d4ae5e"/></linearGradient></defs>
+  <g stroke="#344941" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M14 61l33-23" stroke="#b39ce2" stroke-width="12"/><path d="m51 13 9 15 17 1-11 13 4 17-16-7-15 9 2-18-13-11 17-4z" fill="url(#lit-ffd271)"/><path d="m47 25 5-5 4 6" fill="none" stroke="#fff0bb"/></g>
 </svg>

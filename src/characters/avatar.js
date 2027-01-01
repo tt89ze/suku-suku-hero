@@ -45,6 +45,12 @@ export function wearableThumbnail(type, slot, id) {
   </svg>`;
 }
 
+// A soft round tummy: filled without an outline, with one curve underneath.
+function belly(plump, fill) {
+  const rx = 24 + 16 * plump, ry = 10 + 14 * plump;
+  return `<g data-hero-layer="belly"><ellipse fill="${fill}" stroke="none" cx="100" cy="216" rx="${rx}" ry="${ry}"/><path fill="none" d="M${100 - rx} 216a${rx} ${ry} 0 0 0 ${2 * rx} 0"/></g>`;
+}
+
 export function heroSvg(hero, { mascot = false, icon = false, plump = 0 } = {}) {
   // plump (0 to 1) makes the body rounder after many "sometimes" foods.
   const wide = amount => (plump ? `<g transform="matrix(${1 + plump * amount} 0 0 1 ${-100 * plump * amount} 0)">` : '<g>');
@@ -72,7 +78,7 @@ export function heroSvg(hero, { mascot = false, icon = false, plump = 0 } = {}) 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${icon ? '24 24 152 145' : '0 12 200 289'}" aria-hidden="true">
     <g stroke="${stroke}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
       ${art}
-      ${wide(0.6)}
+      ${wide(0.8)}
       ${outfit?.cape ?? ''}
       <path fill="${skin}" d="${clothing ? 'm74 247 3 27h17l2-27zm30 0 2 27h17l3-27z' : 'm75 257 2 17h17l1-17zm30 0 1 17h17l2-17z'}"/>
       <g data-hero-layer="pants" fill="${creatorChoices.pantsColor[hero.pantsColor ?? defaultClothes.pantsColor]}">${clothing?.pants[hero.pants ?? defaultClothes.pants] ?? '<path d="M67 224h66l-4 33H105l-5-15-5 15H72z"/>'}</g>
@@ -81,9 +87,10 @@ export function heroSvg(hero, { mascot = false, icon = false, plump = 0 } = {}) 
       ${watch ? `<g class="hero-wave">${hand}${watch}</g>` : hand}
       <path fill="${skin}" d="M89 147h22l2 17 13 5-26 19-26-19 13-5z"/>
       <g data-hero-layer="outfit" fill="${outfit?.color ?? color}">${outfit ? outfit.body ?? shirt[0] : garment?.body ?? shirt[hero.style]}${outfit?.shirt ?? ''}</g>
+      ${plump ? belly(plump, outfit?.color ?? color) : ''}
       <g data-hero-layer="extra-body">${bodyExtra ? extra : ''}</g>
       </g>
-      ${wide(0.18)}
+      ${wide(0.3)}
       ${mascot ? '<path fill="#ffdc75" d="m101 190 4 8 9 1-7 6 2 9-8-4-8 4 2-9-7-6 9-1z"/>' : ''}
       <g data-hero-layer="hair-back" fill="${hair}">${hat && hero.hair === 5 ? '' : hairLayer ? hairLayer.back ?? '' : hairBack[hero.hair]}</g>
       <path fill="${skin}" d="M54 101q-15-6-15 9 0 13 18 16m89-25q15-6 15 9 0 13-18 16"/>
