@@ -11,6 +11,8 @@ import { beginJourney } from '../systems/journey.js';
 import { starBalance } from '../systems/pe.js';
 import { SCENE } from './navigation.js';
 import { playLevelIntro } from './level-intro.js';
+import { playLevelStory } from './level-story.js';
+import { narrate, stopNarration } from '../systems/narration.js';
 import { mapArt, mapSize, mapStops } from './map-art.js';
 import { picture } from './breakfast-view.js';
 
@@ -204,13 +206,18 @@ export function installAdventure({ navigation, state, persist, stage, assets, au
         const target = event.target.closest('button');
         if (!target) return;
         const level = Number(target.dataset.adventureLevel);
-        const intro = () => playLevelIntro(level, `${text().adventure.level(level)} · ${text().adventure.names[level - 1]}`);
-        if (level >= 1 && level <= 3) {
-          openLevel(level);
-          intro();
-        } else if (levelScenes[level] && isUnlocked(state, level)) {
-          navigation.go(levelScenes[level], { data: { hero: { ...state.hero }, round: createRound(level) } });
-          intro();
+        const playable = (level >= 1 && level <= 3) || (levelScenes[level] && isUnlocked(state, level));
+        if (playable) {
+          // A friend or family member invites the child first; the level starts on "Let's go".
+          playLevelStory(level, text().adventure, {
+            onSpeak: line => narrate(line, state.language, state.audio.narration),
+            onGo: () => {
+              stopNarration();
+              if (level <= 3) openLevel(level);
+              else navigation.go(levelScenes[level], { data: { hero: { ...state.hero }, round: createRound(level) } });
+              playLevelIntro(level, `${text().adventure.level(level)} · ${text().adventure.names[level - 1]}`);
+            },
+          });
         } else if (target.dataset.action === 'adventure-room') {
           navigation.go(SCENE.REWARD_ROOM, { data: {} });
         } else if (target.dataset.action === 'adventure-restart' &&

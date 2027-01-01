@@ -1,4 +1,15 @@
 export default {
+  story: {
+    go: "Let's go!", later: 'Not now',
+    lines: {
+      1: ['Mum: Breakfast is ready! Will you come and eat with us?'],
+      2: ['Teacher: School time! Can you answer my questions today?'],
+      3: ['Hey! Do you want to come out and play?', 'We have a skipping rope. Jump with us!'],
+      4: ['Mum: We are going to the supermarket. Can you help me choose?'],
+      5: ['Dad: I am making dinner. Can you help me fill the plate?'],
+      6: ['Let’s play a card game together!', 'Can you find all the pairs?'],
+    },
+  },
   hero: 'My hero', food: 'Healthy food', move: 'Strength', brain: 'Smart', strong: 'Strong and healthy! 💪', growing: 'Keep eating well and moving to grow strong!',
   map: 'Road map', mapLine: 'Look at your road map, hero! Pick your next adventure.',
   names: ['Family breakfast', 'Classroom quiz', 'Skipping rope', 'Supermarket helper', 'Build a plate', 'Habit match'],

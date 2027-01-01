@@ -466,3 +466,5 @@ Football and basketball are drag-and-release games (arrow keys and Space also wo
 The road map is drawn as a winding path (wide on landscape screens, tall on portrait ones) with the hero standing at the next level.
 
 Each of the six levels has its own opening animation (tap to skip) and its own moving icon on the map. Both are off when the device asks for reduced motion.
+
+Before each level a family member, the teacher or friends walk in and invite the child; the level starts after "Let's go".
