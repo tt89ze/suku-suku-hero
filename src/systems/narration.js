@@ -13,12 +13,28 @@ const speakers = [
 const narrator = { female: true, pitch: 1.05, rate: 0.94 };
 const femaleNames = /female|jenny|aria|ana|sonia|libby|samantha|zira|hazel|susan|karen|xiaoxiao|xiaoyi|huihui|yaoyao|tingting|meijia/i;
 const maleNames = /\bmale|guy|ryan|davis|tony|david|mark|george|daniel|alex|yunxi|yunyang|yunjian|kangkang/i;
-const naturalNames = /natural|neural|online|google|premium|enhanced/i;
+// Edge "Natural" and other neural voices sound far more human than the built-in system voices.
+const humanNames = /natural|neural|premium|enhanced/i;
+const betterNames = /online|google/i;
 
 function pickVoice(voices, female) {
   const wanted = female ? femaleNames : maleNames;
-  const score = voice => (wanted.test(voice.name ?? '') ? 4 : 0) + (naturalNames.test(voice.name ?? '') ? 2 : 0);
+  const unwanted = female ? maleNames : femaleNames;
+  const score = voice => {
+    const name = voice.name ?? '';
+    return (wanted.test(name) ? 4 : unwanted.test(name) ? -4 : 0) + (humanNames.test(name) ? 6 : betterNames.test(name) ? 2 : 0);
+  };
   return voices.reduce((best, voice) => (!best || score(voice) > score(best) ? voice : best), undefined);
+}
+
+// Each sentence gets its own tone: excited for "!", rising for a question, calm otherwise.
+function moods(text) {
+  const sentences = text.match(/[^.!?。！？]+[.!?。！？]+["'”’]*|[^.!?。！？]+$/g) ?? [text];
+  return sentences.map(sentence => sentence.trim()).filter(Boolean).map(sentence => {
+    const end = sentence.replace(/["'”’]+$/, '').slice(-1);
+    const [pitch, rate] = '!！'.includes(end) ? [.14, .06] : '?？'.includes(end) ? [.08, -.02] : [0, -.02];
+    return { sentence, pitch, rate };
+  });
 }
 
 function speak(request, voices) {
@@ -33,13 +49,17 @@ function speak(request, voices) {
     preferred.some(lang => option.lang.replace('_', '-').toLowerCase() === lang.toLowerCase()));
   const speaker = speakers.find(entry => entry.names.test(text)) ?? narrator;
   const voice = pickVoice(regional.length ? regional : compatible, speaker.female);
-  const line = new SpeechSynthesisUtterance(text.replace(speaker.names ?? /^$/, ''));
-  line.lang = voice?.lang ?? (language === 'en' ? 'en-US' : 'zh-CN');
-  if (voice) line.voice = voice;
-  line.rate = speaker.rate;
-  line.pitch = speaker.pitch;
-  line.volume = .94;
-  engine.speak(line);
+  // A human-sounding voice already has its own intonation, so it is only nudged.
+  const strength = humanNames.test(voice?.name ?? '') ? .4 : 1;
+  for (const mood of moods(text.replace(speaker.names ?? /^$/, ''))) {
+    const line = new SpeechSynthesisUtterance(mood.sentence);
+    line.lang = voice?.lang ?? (language === 'en' ? 'en-US' : 'zh-CN');
+    if (voice) line.voice = voice;
+    line.rate = speaker.rate + mood.rate * strength;
+    line.pitch = speaker.pitch + mood.pitch * strength;
+    line.volume = .94;
+    engine.speak(line);
+  }
 }
 
 function flush() {
