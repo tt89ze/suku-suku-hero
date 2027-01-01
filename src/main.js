@@ -6,6 +6,7 @@ import './styles/pe.css';
 import './styles/reward.css';
 import './styles/storyboard.css';
 import './styles/fullscreen.css';
+import './styles/adventure.css';
 import mark from './art/mark.svg';
 import { heroSvg } from './characters/avatar.js';
 import { defaultHero, selectHeroType } from './characters/options.js';
@@ -15,6 +16,7 @@ import { createLoadingStatus } from './components/loading-status.js';
 import { renderSceneCaption } from './components/scene-caption.js';
 import { createSceneTransition } from './components/scene-transition.js';
 import { messages } from './localization/index.js';
+import { installAdventure } from './scenes/adventure.js';
 import { choicePanel, creatorPanel } from './scenes/creator.js';
 import { installBreakfast } from './scenes/breakfast.js';
 import { installClassroom } from './scenes/classroom.js';
@@ -45,6 +47,8 @@ let creatorDrafts = {};
 let choosing = true;
 let editingFrom;
 let lastSpoken;
+// Each automatic line is read once per visit; the replay button reads it again.
+const heard = new Set();
 
 app.innerHTML = `
   <header class="toolbar">
@@ -124,6 +128,7 @@ navigation.register(SCENE.CREATOR, {
 });
 installMorningScenes({ stage, overlay: morningOverlay, navigation, audio, speak, settings: () => state.audio });
 const pe = installPe({ navigation, state, stage, assets, audio, speak, stopSpeech: stopNarration, text: currentText, persist: () => save(state) });
+installAdventure({ navigation, state, stage, assets, audio, speak, text: currentText, persist: (next = state) => save(next) });
 const rewardRoom = installRewardRoom({ navigation, state, stage, assets, audio, speak, text: currentText, persist: save });
 const classroom = installClassroom({ navigation, state, stage, assets, audio, speak, persist: () => save(state), openPe: pe.open });
 const resumeBreakfast = installBreakfast({
@@ -143,7 +148,8 @@ function speak({ replay = false, cue = '' } = {}) {
   if (!replay && !state.audio.narration) return;
   const { scene, data } = navigation.current;
   const line = instruction();
-  if (!replay && lastSpoken?.line === line && lastSpoken.cue === cue) return;
+  if (!replay && ((lastSpoken?.line === line && lastSpoken.cue === cue) || heard.has(state.language + line))) return;
+  heard.add(state.language + line);
   lastSpoken = { line, cue };
   scene.onNarrate?.(data);
   narrate(line, state.language, true);
@@ -362,6 +368,7 @@ app.addEventListener('click', event => {
       state.audio[action] = !state.audio[action];
       if (action === 'narration') {
         lastSpoken = undefined;
+        heard.clear();
         if (state.audio.narration) speak();
         else stopNarration();
       }

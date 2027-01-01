@@ -452,3 +452,7 @@ The game works without a backend. When `VITE_API_URL` is set, each save is also 
 5. Class statistics: `GET <ngrok address>/api/stats` with header `Authorization: Bearer <TEACHER_KEY>`.
 
 The computer running Docker and ngrok must stay on. The backend stores no names, accounts or IP addresses; ngrok, as the relay, handles visitors' IP addresses.
+
+## Levels 4-6 and road map
+
+After the Reward Room, the Road map opens three more levels: Supermarket helper (4), Build a plate (5) and Habit match (6). Only the best result of each level counts. Gameplay is first person. Missed or mistimed jumps in a scored PE round now remove one jump. Narration uses a different voice and pitch per speaker and reads each automatic line once per visit; voice quality depends on the browser (Microsoft Edge offers the most natural voices).

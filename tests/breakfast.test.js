@@ -10,6 +10,7 @@ import { breakfastPanel, resultsPanel } from '../src/scenes/breakfast-view.js';
 import { createSceneNavigator, SCENE } from '../src/scenes/navigation.js';
 import { breakfastRules } from '../src/data/breakfast-rules.js';
 import { eat, finishBreakfast, hasRecoveryBite, mealEnergy, mealStats, newMeal, pick, platePortions, rateBreakfast } from '../src/systems/breakfast.js';
+import { heroHandSvg } from '../src/characters/hero-hand.js';
 import { restore } from '../src/systems/save.js';
 
 test('the six categories each offer ten illustrated, bilingual choices with sound', () => {
@@ -53,7 +54,7 @@ test('Others contains Cupcake and Fries', () => {
   assert.match(panel, />Fries<\/span>/);
 });
 
-test('S5–S7 render the saved full-body hero and reward equipment beside the same gameplay controls', () => {
+test('S5–S7 render the saved hero hands in first person beside the same gameplay controls', () => {
   const assets = { get: () => undefined };
   const savedHero = { ...heroTypes.boy, skin: 4, hair: 5, hairColor: 2, shirt: 2, shirtColor: 4,
     pants: 3, pantsColor: 5, shoes: 3, shoesColor: 2, extra: 3 };
@@ -73,10 +74,9 @@ test('S5–S7 render the saved full-body hero and reward equipment beside the sa
         const meal = { ...newMeal('saved-hero'),
           bites: count === 10 ? [...Array(9).fill('rice'), 'greens'] : Array(count).fill('rice') };
         const view = breakfastPanel(text, meal, { group: 'vegetable', phase: 'idle', notice }, hero, assets);
-        const figure = view.match(/<figure class="meal-hero[^"]*">[\s\S]*?<\/figure>/)[0];
-        assert.ok(figure.includes(fullBody));
-        assert.ok(figure.includes(`<figcaption>${text.breakfast.yourCharacter}</figcaption>`));
-        if (mood) assert.ok(figure.includes(mood));
+        assert.ok(!view.includes(fullBody));
+        assert.ok(view.includes(heroHandSvg(hero)));
+        if (mood) assert.ok(view.includes(mood));
         assert.match(view, /data-caption-slot/);
         assert.match(view, /class="meal-play"[\s\S]*data-meal-action="eat"[\s\S]*data-meal-action="full"/);
       }

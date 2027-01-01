@@ -1,5 +1,5 @@
 import { peRules as rules } from '../data/pe-rules.js';
-import { advancePe, createPeSession, finishPe, initialPeEnergy, jumpPe, pausePe, peFrame, peJourney, starBalance } from '../systems/pe.js';
+import { advancePe, createPeSession, finishPe, initialPeEnergy, jumpPe, missPe, pausePe, peFrame, peJourney, starBalance } from '../systems/pe.js';
 import { paintPe, peInstruction, peOverlay, pePanel } from './pe-view.js';
 import { SCENE } from './navigation.js';
 
@@ -85,8 +85,11 @@ export function installPe({ navigation, state, persist, stage, assets, audio, sp
         if (previousFrame && frame.ready) {
           const crossedGround = previousFrame.cycle === frame.cycle && previousFrame.phase < rules.ground && frame.phase >= rules.ground;
           if (crossedGround) effect('whoosh');
-          if (previousFrame.cycle < frame.cycle && session.lastCycle !== previousFrame.cycle &&
-            (!data.feedback || session.elapsed - data.feedback.at > 750)) data.feedback = { kind: 'missedCycle', at: session.elapsed };
+          if (previousFrame.cycle < frame.cycle && session.lastCycle !== previousFrame.cycle) {
+            missPe(session);
+            data.feedback = { kind: 'missedCycle', at: session.elapsed };
+            audio.effect('quiz-wrong', state.audio);
+          }
         }
         const feedback = data.feedback;
         if (feedback?.kind === 'success' && !feedback.landed && session.elapsed - feedback.at >= rules.jumpDuration) {
@@ -160,7 +163,8 @@ export function installPe({ navigation, state, persist, stage, assets, audio, sp
       const outcome = jumpPe(data.session);
       if (!outcome) return;
       data.feedback = { kind: outcome, at: data.session.elapsed };
-      effect('jump');
+      if (outcome === 'miss') audio.effect('quiz-wrong', state.audio);
+      else effect('jump');
       checkpoint();
       step(performance.now(), false);
       paint();

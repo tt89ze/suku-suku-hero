@@ -1,5 +1,4 @@
 import { icon } from '../art/icons.js';
-import { heroSvg } from '../characters/avatar.js';
 import { heroHandSvg } from '../characters/hero-hand.js';
 import { button, sceneHeading } from '../components/game-ui.js';
 import { foodById, foodGroups, foods, plateGroups } from '../data/breakfast-foods.js';
@@ -70,10 +69,6 @@ export function breakfastPanel(text, meal, ui, hero, assets) {
   <div class="meal-layout">
   <div class="meal-caption" data-caption-slot></div>
   <div class="meal-family" aria-hidden="true"></div>
-  <figure class="meal-hero ${mood}${ui.phase === 'eating' ? ' eating' : ''}">
-    <figcaption>${labels.yourCharacter}</figcaption>
-    ${heroSvg(hero)}
-  </figure>
   <div class="meal-play">
   <div class="meal-artwork ${mood} ${ui.phase}">
     ${foodCatalogue(text, meal, ui, assets, stats.streak)}

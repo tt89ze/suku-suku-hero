@@ -191,7 +191,8 @@ export function installBreakfast({ navigation, state, persist, stage, assets, au
 
 function flyFood(stage, assets, hero, item, phase, source, duration, signal) {
   const plate = stage.querySelector('.eat-plate').getBoundingClientRect();
-  const mouth = stage.querySelector('.meal-hero .hero-mouth').getBoundingClientRect();
+  // First person: food travels to the player's mouth, just below the screen.
+  const mouth = { x: innerWidth / 2, y: innerHeight + 30, width: 0, height: 0 };
   const point = (rect, opacity = 1) => ({
     transform: `translate(${rect.x + rect.width / 2 - 41}px, ${rect.y + rect.height / 2 - 29}px) rotate(-18deg)`,
     opacity,

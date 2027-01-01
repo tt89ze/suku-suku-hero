@@ -13,6 +13,10 @@ export const SCENE = Object.freeze({
   CLASSROOM_EXPLANATION: 'S11',
   PE: 'S12',
   REWARD_ROOM: 'S13',
+  MAP: 'S14',
+  MARKET: 'S15',
+  PLATE: 'S16',
+  MEMORY: 'S17',
 });
 
 export function createSceneNavigator({ beforeLeave, render, afterEnter }) {

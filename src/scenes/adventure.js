@@ -1,0 +1,184 @@
+import { heroHandSvg } from '../characters/hero-hand.js';
+import { button, sceneHeading } from '../components/game-ui.js';
+import { adventureLevels, mapIcons, plateSections } from '../data/adventure.js';
+import { foodById } from '../data/breakfast-foods.js';
+import { createRound, finishLevel, flipCard, isUnlocked, placeFood, sortItem } from '../systems/adventure.js';
+import { beginJourney } from '../systems/journey.js';
+import { starBalance } from '../systems/pe.js';
+import { SCENE } from './navigation.js';
+import { picture } from './breakfast-view.js';
+
+const habitArt = import.meta.glob('../art/classroom/*.svg', { eager: true, query: '?no-inline', import: 'default' });
+const levelScenes = { 4: SCENE.MARKET, 5: SCENE.PLATE, 6: SCENE.MEMORY };
+
+export function installAdventure({ navigation, state, persist, stage, assets, audio, speak, text }) {
+  const effect = name => audio.effect(name, state.audio);
+  const openMap = () => navigation.go(SCENE.MAP, { data: {} });
+
+  function mapPanel(labels) {
+    const t = labels.adventure;
+    const finished = adventureLevels.every(level => state.levels?.[level]);
+    return `<div class="adventure-board">
+      <div class="adventure-top">${sceneHeading(t.map)}<span class="adventure-score">⭐ ${starBalance(state)}</span></div>
+      <div data-caption-slot></div>
+      ${finished ? `<p class="adventure-banner">🏆 ${t.allDone}</p>` : ''}
+      <ol class="road">${t.names.map((name, i) => {
+        const level = i + 1;
+        const done = level < 4 || Boolean(state.levels?.[level]);
+        const open = level >= 4 && isUnlocked(state, level);
+        const status = done ? `✅ ${t.done}` : open ? t.play : `🔒 ${t.locked}`;
+        return `<li class="${done ? 'done' : open ? 'open' : 'locked'}">
+          <button type="button" data-adventure-level="${level}"${open ? '' : ' disabled'}>
+            <span class="road-icon" aria-hidden="true">${mapIcons[i]}</span>
+            <small>${t.level(level)}</small><strong>${name}</strong><em>${status}</em>
+          </button></li>`;
+      }).join('')}</ol>
+      <div class="adventure-actions">
+        ${button({ action: 'adventure-room', label: t.room })}
+        ${button({ action: 'adventure-restart', label: t.restart, variant: finished ? 'primary' : '' })}
+      </div></div>`;
+  }
+
+  function play(t, round, locale) {
+    if (round.level === 4) {
+      const { id } = round.items[round.index];
+      return `<p class="adventure-count">${t.basket(round.index + 1)} · ${t.mistakes(round.mistakes)}</p>
+        <div class="market-item" data-item="${id}">${picture(id, assets)}<strong>${foodById[id].name[locale]}</strong></div>
+        <div class="market-choices">
+          <button type="button" class="market-yes" data-everyday="true">🥦 ${t.everyday}</button>
+          <button type="button" class="market-no" data-everyday="false">🍭 ${t.sometimes}</button>
+        </div>`;
+    }
+    if (round.level === 5) {
+      return `<p class="adventure-count">${t.mistakes(round.mistakes)}</p>
+        <div class="plate-board">${plateSections.map(section => `<button type="button" class="plate-part ${section}" data-section="${section}">
+          <strong>${t.sections[section]}</strong>
+          <span>${round.tray.filter(id => round.placed[id] === section).map(id => picture(id, assets, foodById[id].name[locale])).join('')}</span>
+        </button>`).join('')}</div>
+        <div class="plate-tray">${round.tray.filter(id => !round.placed[id]).map(id =>
+          `<button type="button" data-tray="${id}" aria-pressed="${round.selected === id}">${picture(id, assets)}<span>${foodById[id].name[locale]}</span></button>`).join('')}</div>`;
+    }
+    return `<p class="adventure-count">${t.tries(round.tries)}</p>
+      <div class="memory">${round.cards.map((id, index) => {
+        const matched = round.matched.includes(id);
+        const shown = matched || round.open.includes(index);
+        return `<button type="button" class="${matched ? 'matched' : shown ? 'shown' : ''}" data-card="${index}" aria-label="${shown ? t.habits[id] : index + 1}">
+          ${shown ? `<img src="${habitArt[`../art/classroom/${id}.svg`]}" alt=""><span>${t.habits[id]}</span>` : '<b aria-hidden="true">?</b>'}</button>`;
+      }).join('')}</div>`;
+  }
+
+  function levelPanel(labels, data) {
+    const t = labels.adventure;
+    const { round, hero } = data;
+    const title = t.names[round.level - 1];
+    const body = round.done
+      ? `<div class="adventure-result"><p>🎉 ${t.result}</p><strong>⭐ ${t.earned(data.reward)}</strong>
+          <div class="adventure-actions">
+            ${button({ action: 'adventure-again', label: t.again })}
+            ${button({ action: 'adventure-map', label: t.back, variant: 'primary', trailing: 'arrow' })}
+          </div></div>`
+      : play(t, round, labels.locale);
+    return `<div class="adventure-board${data.flash ? ` flash-${data.flash}` : ''}">
+      <div class="adventure-top">${sceneHeading(`${t.level(round.level)} · ${title}`)}
+        ${button({ action: 'adventure-map', label: t.map })}</div>
+      <div data-caption-slot></div>
+      ${body}
+      <p class="adventure-feedback" role="status">${data.flash ? t[data.flash] : ''}</p>
+      <div class="adventure-hands" aria-hidden="true"><div>${heroHandSvg(hero)}</div><div>${heroHandSvg(hero)}</div></div>
+    </div>`;
+  }
+
+  function enterLevel({ data, signal }) {
+    let flashTimer;
+    let flipTimer;
+    let dragged;
+    signal.addEventListener('abort', () => { clearTimeout(flashTimer); clearTimeout(flipTimer); }, { once: true });
+
+    function react(outcome) {
+      if (!outcome) return;
+      const round = data.round;
+      if (outcome === 'open') effect('tap');
+      else {
+        data.flash = outcome;
+        effect(outcome === 'right' ? 'quiz-correct' : 'quiz-wrong');
+        clearTimeout(flashTimer);
+        flashTimer = setTimeout(() => { data.flash = null; navigation.refresh(); }, 900);
+      }
+      if (round.done) {
+        data.reward = finishLevel(state, round);
+        persist();
+        effect('quiz-celebrate');
+      }
+      navigation.refresh();
+    }
+
+    function place(id, section) {
+      react(placeFood(data.round, id, section));
+    }
+
+    stage.addEventListener('click', event => {
+      const target = event.target.closest('button');
+      if (!target) return;
+      const { everyday, section, tray, card, action } = target.dataset;
+      if (action === 'adventure-map') openMap();
+      else if (action === 'adventure-again') {
+        data.round = createRound(data.round.level);
+        data.flash = null;
+        navigation.refresh();
+      } else if (everyday) react(sortItem(data.round, everyday === 'true'));
+      else if (tray) {
+        data.round.selected = tray;
+        effect('tap');
+        navigation.refresh();
+      } else if (section && data.round.selected) place(data.round.selected, section);
+      else if (card !== undefined) {
+        const outcome = flipCard(data.round, Number(card));
+        react(outcome);
+        if (outcome === 'wrong') flipTimer = setTimeout(() => { data.round.open = []; navigation.refresh(); }, 1100);
+      }
+    }, { signal });
+
+    // Drag a food onto the plate with a finger or mouse; tapping still works.
+    stage.addEventListener('pointerdown', event => {
+      dragged = event.target.closest('[data-tray]')?.dataset.tray;
+      if (dragged) event.target.releasePointerCapture?.(event.pointerId);
+    }, { signal });
+    stage.addEventListener('pointerup', event => {
+      const section = document.elementFromPoint(event.clientX, event.clientY)?.closest('[data-section]')?.dataset.section;
+      if (dragged && section) place(dragged, section);
+      dragged = undefined;
+    }, { signal });
+  }
+
+  navigation.register(SCENE.MAP, {
+    layout: 'adventure', track: 'reward', instruction: labels => labels.adventure.mapLine,
+    render: mapPanel,
+    enter({ signal }) {
+      stage.addEventListener('click', event => {
+        const target = event.target.closest('button');
+        if (!target) return;
+        const level = Number(target.dataset.adventureLevel);
+        if (levelScenes[level] && isUnlocked(state, level)) {
+          navigation.go(levelScenes[level], { data: { hero: { ...state.hero }, round: createRound(level) } });
+        } else if (target.dataset.action === 'adventure-room') {
+          navigation.go(SCENE.REWARD_ROOM, { data: {} });
+        } else if (target.dataset.action === 'adventure-restart' &&
+          beginJourney(state, persist, undefined, { morningScene: SCENE.TABLE })) {
+          navigation.go(SCENE.TABLE, { data: { hero: { ...state.hero } } });
+        }
+      }, { signal });
+    },
+  });
+
+  for (const [level, id] of Object.entries(levelScenes)) {
+    navigation.register(id, {
+      layout: 'adventure', track: Number(level) === 5 ? 'breakfast' : 'pe', assetScene: SCENE.BREAKFAST,
+      instruction: labels => labels.adventure.intro[level],
+      render: levelPanel,
+      enter: enterLevel,
+      assetsReady({ signal }) {
+        if (!signal.aborted) navigation.refresh();
+      },
+    });
+  }
+}

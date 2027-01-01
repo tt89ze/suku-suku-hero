@@ -224,6 +224,9 @@ export function installRewardRoom({ navigation, stage, state, assets, audio, spe
         case 'store':
           endEdit(placeReward(state, id, null, persist));
           break;
+        case 'map':
+          navigation.go(SCENE.MAP, { data: {} });
+          break;
         case 'replay':
           if (beginJourney(state, persist, undefined, { morningScene: SCENE.TABLE })) {
             navigation.go(SCENE.TABLE, { data: { hero: { ...state.hero } } });

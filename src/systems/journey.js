@@ -21,7 +21,7 @@ export function journeyComplete(state) {
 
 export function beginJourney(state, persist, id = newJourneyId(), { morningScene = SCENE.WAKE_UP } = {}) {
   if (!state.created || !id || id === state.journey.id) return false;
-  const { breakfast, quiz, pe, ...permanent } = state;
+  const { breakfast, quiz, pe, levels, ...permanent } = state;
   const room = { ...state.room, visited: false };
   const complete = journeyComplete(state);
   // Keep historical purchase costs covered so they do not consume this run's stars.
@@ -32,6 +32,7 @@ export function beginJourney(state, persist, id = newJourneyId(), { morningScene
   delete state.breakfast;
   delete state.quiz;
   delete state.pe;
+  delete state.levels;
   Object.assign(state, next);
   return true;
 }

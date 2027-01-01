@@ -3,6 +3,24 @@ let queued;
 let unlocked = false;
 let voiceTimeout;
 
+// Lines starting with a speaker name get that character's voice; the name itself is not read out.
+const speakers = [
+  { names: /^(Mum|妈妈)\s*[:：]\s*/, female: true, pitch: 1.15, rate: 0.95 },
+  { names: /^(Dad|爸爸)\s*[:：]\s*/, female: false, pitch: 0.85, rate: 0.93 },
+  { names: /^(Teacher|老师)\s*[:：]\s*/, female: true, pitch: 1.0, rate: 0.92 },
+  { names: /^(Coach|教练)\s*[:：]\s*/, female: false, pitch: 1.05, rate: 1.0 },
+];
+const narrator = { female: true, pitch: 1.05, rate: 0.94 };
+const femaleNames = /female|jenny|aria|ana|sonia|libby|samantha|zira|hazel|susan|karen|xiaoxiao|xiaoyi|huihui|yaoyao|tingting|meijia/i;
+const maleNames = /\bmale|guy|ryan|davis|tony|david|mark|george|daniel|alex|yunxi|yunyang|yunjian|kangkang/i;
+const naturalNames = /natural|neural|online|google|premium|enhanced/i;
+
+function pickVoice(voices, female) {
+  const wanted = female ? femaleNames : maleNames;
+  const score = voice => (wanted.test(voice.name ?? '') ? 4 : 0) + (naturalNames.test(voice.name ?? '') ? 2 : 0);
+  return voices.reduce((best, voice) => (!best || score(voice) > score(best) ? voice : best), undefined);
+}
+
 function speak(request, voices) {
   const { text, language } = request;
   const prefix = language.toLowerCase().split('-')[0];
@@ -11,12 +29,15 @@ function speak(request, voices) {
     return root === prefix || (prefix === 'zh' && root === 'cmn');
   });
   const preferred = language === 'en' ? ['en-US', 'en-GB'] : ['zh-CN', 'zh-SG', 'cmn-CN'];
-  const voice = preferred.map(lang => compatible.find(option => option.lang.replace('_', '-').toLowerCase() === lang.toLowerCase()))
-    .find(Boolean) ?? compatible[0];
-  const line = new SpeechSynthesisUtterance(text);
+  const regional = compatible.filter(option =>
+    preferred.some(lang => option.lang.replace('_', '-').toLowerCase() === lang.toLowerCase()));
+  const speaker = speakers.find(entry => entry.names.test(text)) ?? narrator;
+  const voice = pickVoice(regional.length ? regional : compatible, speaker.female);
+  const line = new SpeechSynthesisUtterance(text.replace(speaker.names ?? /^$/, ''));
   line.lang = voice?.lang ?? (language === 'en' ? 'en-US' : 'zh-CN');
   if (voice) line.voice = voice;
-  line.rate = 0.88;
+  line.rate = speaker.rate;
+  line.pitch = speaker.pitch;
   line.volume = .94;
   engine.speak(line);
 }

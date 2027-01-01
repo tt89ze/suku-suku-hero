@@ -146,6 +146,7 @@ export function rewardPanel(text, ui, state, assets) {
     <button type="button" class="primary cue-button reward-replay" data-reward-action="replay" data-action-cue>
       <span class="cue-button-icon">${icon('arrow')}</span>${labels.playAgain}
     </button>
+    ${rewardButton('map', text.adventure.map, { kind: 'primary reward-map' })}
     ${panels.map(id => rewardButton('panel', labels[id], { id, active: id === ui.panel, symbol: panelIcons[id] })).join('')}
   </div>${modal(text, ui, state, assets)}`;
 }

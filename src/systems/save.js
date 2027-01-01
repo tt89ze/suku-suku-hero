@@ -1,3 +1,4 @@
+import { restoreLevels } from './adventure.js';
 import { syncProgress } from './sync.js';
 import { choices, creatorChoices, defaultClothes, defaultHero, heroTypes } from '../characters/options.js';
 import { restoreBreakfast } from './breakfast.js';
@@ -53,6 +54,8 @@ export function restore(raw) {
     if (quiz) state.quiz = quiz;
     const pe = restorePe(saved.pe, peJourney(state));
     if (pe) state.pe = pe;
+    const levels = restoreLevels(saved.levels);
+    if (levels) state.levels = levels;
     state.room = restoreRoom(saved.room);
     if (Object.keys(state.room.equipment).length) state.hero.equipment = { ...state.room.equipment };
   } catch {
@@ -93,6 +96,7 @@ export function resetHero(state) {
   delete state.breakfast;
   delete state.quiz;
   delete state.pe;
+  delete state.levels;
   state.room = emptyRoom();
   state.journey = restoreJourney();
   save(state);

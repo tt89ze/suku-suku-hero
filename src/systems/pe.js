@@ -40,6 +40,13 @@ export function pausePe(session) {
   if (session && !peFrame(session).finished) session.paused = true;
 }
 
+export function missPe(session) {
+  if (session.practice) return 0;
+  const lost = Math.min(session.jumps, rules.jumpScore);
+  session.jumps -= lost;
+  return lost;
+}
+
 export function jumpPe(session) {
   const frame = peFrame(session);
   if (!frame.ready || session.paused || session.elapsed < session.lockUntil || session.lastCycle === frame.cycle) return;
@@ -56,6 +63,7 @@ export function jumpPe(session) {
     session.ropeStart = frame.active;
     session.lastCycle = -1;
   }
+  missPe(session);
   return 'miss';
 }
 
@@ -71,7 +79,8 @@ export function peJourney(state) {
 
 export function earnedStars(state) {
   return (state.journey?.previousStars ?? 0) + (state.breakfast?.earnedStars ?? 0) + (state.quiz ? quizStats(state.quiz).earned : 0) +
-    (state.pe?.earnedStars ?? 0) + (state.pe?.bonusAwarded ? rules.bonus : 0);
+    (state.pe?.earnedStars ?? 0) +
+    Object.values(state.levels ?? {}).reduce((sum, stars) => sum + stars, 0) + (state.pe?.bonusAwarded ? rules.bonus : 0);
 }
 
 export function starBalance(state) {
