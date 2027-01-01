@@ -68,23 +68,33 @@ export function jumpPe(session) {
   return 'miss';
 }
 
-// Football and basketball: press when the moving marker is inside the zone.
+// Football and basketball: the ball is thrown at a point on a 1000 x 600 court.
 export const shotLimit = 6;
-const zones = { football: [[0.08, 0.38], [0.62, 0.92], [0.35, 0.65]], basketball: [[0.36, 0.64]] };
-export const zoneFor = (sport, shots) => zones[sport][shots % zones[sport].length];
 export const createShootout = energy => ({ shots: 0, hits: 0, energy, done: false });
 
-export function shoot(game, sport, position) {
-  if (game.done) return;
-  const [from, to] = zoneFor(sport, game.shots);
-  const right = position >= from && position <= to;
+// targetX is where the goalkeeper, or the middle of the hoop, is when the ball leaves the hand.
+export function judgeShot(sport, aim, targetX) {
+  if (sport === 'basketball') {
+    const dx = Math.abs(aim.x - targetX);
+    const dy = Math.abs(aim.y - 220);
+    if (dx <= 60 && dy <= 75) return 'goal';
+    return dx <= 110 && dy <= 125 ? 'post' : 'wide';
+  }
+  const inside = aim.x > 262 && aim.x < 738 && aim.y > 152 && aim.y < 370;
+  if (!inside) return aim.x > 232 && aim.x < 768 && aim.y > 122 && aim.y < 390 ? 'post' : 'wide';
+  // The top corners are out of the goalkeeper's reach.
+  return Math.abs(aim.x - targetX) < 85 && aim.y > 195 ? 'saved' : 'goal';
+}
+
+export function scoreShot(game, right) {
+  if (game.done) return false;
   game.shots += 1;
   if (right) {
     game.hits += 1;
     game.energy = Math.min(rules.energyMax, game.energy + rules.recovery);
   }
   game.done = game.shots === shotLimit || (game.hits >= 3 && game.energy === rules.energyMax);
-  return right ? 'right' : 'wrong';
+  return true;
 }
 
 export function finishSport(state, sport, game, id) {
@@ -146,7 +156,7 @@ export function restorePe(raw, journey) {
     Number.isInteger(value.jumps) && number(value.jumps, 0, maxJumps) && number(value.energy, rules.energyMin, rules.energyMax);
   const last = valid(raw.last) && raw.last.reward === peReward(raw.last.jumps) &&
     [0, rules.bonus].includes(raw.last.bonus) ? {
-      ...(Object.hasOwn(zones, raw.last.sport) && { sport: raw.last.sport }),
+      ...(['football', 'basketball'].includes(raw.last.sport) && { sport: raw.last.sport }),
       id: raw.last.id, jumps: raw.last.jumps, energy: raw.last.energy, reward: raw.last.reward, bonus: raw.last.bonus,
     } : null;
   const saved = raw.active;

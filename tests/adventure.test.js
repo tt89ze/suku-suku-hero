@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { habits } from '../src/data/adventure.js';
 import { createRound, finishLevel, flipCard, isUnlocked, placeFood, restoreLevels, sortItem } from '../src/systems/adventure.js';
 import { plateSections } from '../src/data/adventure.js';
-import { earnedStars, missPe, createPeSession, createShootout, shoot, peFrame } from '../src/systems/pe.js';
+import { earnedStars, missPe, createPeSession, createShootout, judgeShot, scoreShot, peFrame } from '../src/systems/pe.js';
 import { junkCount } from '../src/systems/breakfast.js';
 import { heroSvg } from '../src/characters/avatar.js';
 import { defaultHero } from '../src/characters/options.js';
@@ -51,10 +51,14 @@ test('a missed jump removes one jump but never goes below zero or affects practi
 
 test('ball games stop when energy is full and sometimes foods change the body', () => {
   const game = createShootout(90);
-  for (const _ of [1, 2, 3]) assert.equal(shoot(game, 'basketball', 0.5), 'right');
+  assert.equal(judgeShot('basketball', { x: 500, y: 220 }, 500), 'goal');
+  assert.equal(judgeShot('basketball', { x: 800, y: 220 }, 500), 'wide');
+  assert.equal(judgeShot('football', { x: 500, y: 300 }, 500), 'saved');
+  assert.equal(judgeShot('football', { x: 300, y: 300 }, 600), 'goal');
+  assert.equal(judgeShot('football', { x: 750, y: 300 }, 500), 'post');
+  for (const _ of [1, 2, 3]) scoreShot(game, true);
   assert.equal(game.done, true);
   assert.equal(game.energy, 100);
-  assert.equal(shoot(createShootout(0), 'football', 0.99), 'wrong');
   assert.equal(junkCount(['wrapped-candy', 'soda', 'rice', 'fried']), 3);
   assert.notEqual(heroSvg(defaultHero, { plump: 1 }), heroSvg(defaultHero));
   const full = { ...createPeSession('c', 100), jumps: 5, elapsed: 6000 };

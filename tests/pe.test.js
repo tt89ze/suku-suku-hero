@@ -2,7 +2,6 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { peRules as rules } from '../src/data/pe-rules.js';
 import { advancePe, createPeSession, finishPe, initialPeEnergy, jumpPe, pausePe, peFrame, peJourney, peReward, restorePe, starBalance } from '../src/systems/pe.js';
-import { heroFeetSvg } from '../src/characters/hero-hand.js';
 import { createQuiz, nextQuestion, submitAnswer } from '../src/systems/quiz.js';
 import { quizById } from '../src/data/quiz-questions.js';
 import { restore } from '../src/systems/save.js';
@@ -34,7 +33,7 @@ test('live PE artwork shows the saved hero between the rope turners with first-p
   const data = { mode: 'playing', hero, session: createPeSession('round', 50) };
   const field = peOverlay(data, { get: () => undefined });
   assert.equal([...field.matchAll(/class="pe-turner"/g)].length, 2);
-  assert.ok(field.includes(`<div class="pe-hero">${heroFeetSvg(hero)}</div>`));
+  assert.ok(!field.includes('pe-hero'));
   assert.ok(!field.includes(heroSvg(hero)));
   assert.match(field, /pe-hand left[\s\S]*pe-hand right/);
   for (const text of Object.values(messages)) {

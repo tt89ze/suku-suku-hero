@@ -9,18 +9,6 @@ const sleeveDetails = [
   '<path d="m51 117 33 7m-35 3 33 7" fill="none" stroke="#fff2cf"/>',
 ];
 
-// The hero's own legs and shoes, as seen when looking down.
-export function heroFeetSvg(hero) {
-  const trousers = creatorChoices.pantsColor[hero.pantsColor ?? 3];
-  const shoes = creatorChoices.shoesColor[hero.shoesColor ?? 0];
-  const leg = x => `<path fill="${choices.skin[hero.skin]}" d="M${x} 0h34v62h-34z"/>
-    <path fill="${trousers}" d="M${x - 3} 0h40v30h-40z"/>
-    <ellipse cx="${x + 17}" cy="76" rx="29" ry="19" fill="${shoes}"/>
-    <path d="M${x + 5} 70h24m-22 9h20" fill="none"/>`;
-  return `<svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <g stroke="#273a35" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">${leg(30)}${leg(96)}</g></svg>`;
-}
-
 export function heroHandSvg(hero, { grip = false } = {}) {
   const outfit = rewardOutfit(hero.type, hero.equipment?.outfit);
   const clothing = clothingArtwork[hero.type] ?? (hero.shirt !== undefined ? clothingArtwork.boy : null);

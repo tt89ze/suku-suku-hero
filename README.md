@@ -460,3 +460,5 @@ After the Reward Room, the Road map opens three more levels: Supermarket helper 
 PE also offers football and basketball, and a round ends as soon as energy is full (skipping needs at least 5 jumps). Breakfast shows the hero in a mirror; 4 or more sweets, fried snacks or sugary drinks means breakfast must be tried again before school. The road map opens after PE and shows the hero's progress.
 
 The road map is the hub: it opens after the morning intro, each finished level unlocks the next with an animation, and levels 1 to 3 return to it. Skipping rope is first person: the player holds the rope, looks around with the mouse or a finger, and jumps with Space or the Jump button.
+
+Football and basketball are drag-and-release games (arrow keys and Space also work) with a moving goalkeeper or hoop. Skipping rope shows only the player's hands.

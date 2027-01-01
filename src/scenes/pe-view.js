@@ -1,6 +1,6 @@
 import { icon } from '../art/icons.js';
 import { heroSvg } from '../characters/avatar.js';
-import { heroFeetSvg, heroHandSvg } from '../characters/hero-hand.js';
+import { heroHandSvg } from '../characters/hero-hand.js';
 import { button, sceneHeading } from '../components/game-ui.js';
 import { peRules as rules } from '../data/pe-rules.js';
 import { peFrame, starBalance } from '../systems/pe.js';
@@ -87,7 +87,6 @@ export function peOverlay(data, assets) {
     <div class="pe-clouds" aria-hidden="true">${image(assets, 'cloud')}${image(assets, 'cloud')}</div>
     <div class="pe-trees" aria-hidden="true">${image(assets, 'tree')}${image(assets, 'tree')}</div>
     <div class="pe-classmates">${classmates.map(hero => `<div class="pe-turner">${heroSvg(hero)}</div>`).join('')}</div>
-    <div class="pe-hero">${heroFeetSvg(data.hero)}</div>
     ${session ? `<div class="pe-ground"></div>` : ''}<div class="pe-hand left">${heroHandSvg(data.hero)}</div>
       <div class="pe-hand right">${heroHandSvg(data.hero)}</div>
     ${data.mode === 'result' ? `<div class="pe-celebration" aria-hidden="true">${icon('star')}${icon('star')}${icon('star')}</div>` : ''}
