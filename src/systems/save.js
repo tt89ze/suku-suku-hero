@@ -1,7 +1,8 @@
+import { syncProgress } from './sync.js';
 import { choices, creatorChoices, defaultClothes, defaultHero, heroTypes } from '../characters/options.js';
 import { restoreBreakfast } from './breakfast.js';
-import { restoreQuiz } from './quiz.js';
-import { peJourney, restorePe } from './pe.js';
+import { restoreQuiz, roundScore } from './quiz.js';
+import { peJourney, restorePe, starBalance } from './pe.js';
 import { emptyRoom, restoreRoom } from './reward-room.js';
 import { restoreJourney } from './journey.js';
 
@@ -68,9 +69,18 @@ export function load() {
   }
 }
 
+function summary(state) {
+  const quiz = state.quiz && {
+    mealId: state.quiz.mealId,
+    rounds: state.quiz.rounds.map(round => ({ id: round.id, score: roundScore(round) })),
+  };
+  return { state, quiz, stars: starBalance(state) };
+}
+
 export function save(state) {
   try {
     localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+    syncProgress(() => summary(state));
     return true;
   } catch {
     return false;

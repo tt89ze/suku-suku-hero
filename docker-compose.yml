@@ -1,0 +1,14 @@
+services:
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8787:8787"
+    environment:
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:5173}
+      TEACHER_KEY: ${TEACHER_KEY:-}
+    volumes:
+      - progress:/data
+
+volumes:
+  progress:
