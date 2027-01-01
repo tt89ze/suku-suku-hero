@@ -440,3 +440,15 @@ Keep unrelated functionality outside a change, use the authoritative gameplay sy
 | Existing save interferes with a test | Use a separate browser profile or isolated context. Confirmed Reset Progress clears the current profile's hero, rewards, and journey. |
 | Vite warns about chunk size | Check the exit status. The current bundle warning is tracked for later optimisation. |
 | Conflict or push denied | Fetch upstream, resolve conflicts on a feature branch with the relevant teammate, and use normal Git history. Confirm write access or use a fork. |
+
+## Optional backend (Docker + ngrok) and Vercel
+
+The game works without a backend. When `VITE_API_URL` is set, each save is also backed up anonymously (random ID, game state, quiz scores). It is a backup and class statistics only; progress is not restored from the server.
+
+1. Copy `.env.example` to `.env`; set `ALLOWED_ORIGINS` (your Vercel address) and a long random `TEACHER_KEY`.
+2. `docker compose up -d --build`
+3. `ngrok http 8787` (use your account's static domain with `--url` so the address does not change).
+4. In Vercel, import this repository, add the environment variable `VITE_API_URL` with the ngrok address, and deploy. Redeploy whenever that address changes.
+5. Class statistics: `GET <ngrok address>/api/stats` with header `Authorization: Bearer <TEACHER_KEY>`.
+
+The computer running Docker and ngrok must stay on. The backend stores no names, accounts or IP addresses; ngrok, as the relay, handles visitors' IP addresses.
