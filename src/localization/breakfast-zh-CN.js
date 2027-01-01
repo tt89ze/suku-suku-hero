@@ -1,8 +1,7 @@
 export default {
   bodyChanging: '身体变重了一点', bodyHeavy: '太重、太累了！',
-  tooMuch: '吃得太多，餐盘也不均衡！身体又重又累。重新吃早餐才能去上学。',
+  tooMuch: '吃得很多，可是餐盘不均衡，身体变圆了。体育课跳跳绳，身体会轻一点！',
   bubbles: ['好吃！我很舒服！', '肚子开始饱啦…', '哎哟，衣服变紧了！', '身体好重啊…', '太撑了！我要均衡饮食和运动！'],
-  retry: '重新吃早餐',
   title: '家庭早餐', results: '早餐成绩',
   yourCharacter: '你的角色',
   groups: { grain: '主食', protein: '蛋白质', vegetable: '蔬菜', fruit: '水果', sometimes: '其他', drink: '饮料' },

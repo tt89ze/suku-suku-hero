@@ -169,11 +169,6 @@ export function installBreakfast({ navigation, state, persist, stage, assets, au
           mealUi(data).review = !mealUi(data).review;
           refresh('[data-action="meal-review"]');
         }
-        if (action === 'meal-retry') {
-          state.breakfast = { last: null, earnedStars: 0, active: newMeal(state.journey.id) };
-          persist();
-          navigation.go(SCENE.BREAKFAST, { data: { hero: { ...data.hero } } });
-        }
         if (action === 'meal-school') {
           openClassroom({ hero: { ...data.hero }, breakfast: receipt() });
         }

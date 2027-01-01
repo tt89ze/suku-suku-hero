@@ -1,8 +1,7 @@
 export default {
   bodyChanging: 'Your body feels heavier', bodyHeavy: 'Too heavy and tired!',
-  tooMuch: 'Too much food, and not a balanced plate! Your body feels heavy and tired. Eat breakfast again to go to school.',
+  tooMuch: 'Lots of food, but not a balanced plate. Your body feels rounder. Skip rope at PE to feel lighter!',
   bubbles: ['Yum! I feel good!', 'My tummy is getting full…', 'Oof, my shirt feels tight!', 'I feel so heavy…', 'Too full! I need balance and play!'],
-  retry: 'Try breakfast again',
   title: 'Family breakfast', results: 'Breakfast results',
   yourCharacter: 'Your character',
   groups: { grain: 'Grains', protein: 'Protein', vegetable: 'Veggies', fruit: 'Fruit', sometimes: 'Others', drink: 'Drinks' },

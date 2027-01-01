@@ -119,8 +119,6 @@ button.primary:active, .story-go:active, .market-choices button:active { transla
 @media (max-width: 760px) { .junk-pips { font-size: .7rem; gap: 1px; } .meal-mirror .sweat { font-size: 1rem; } }
 @media (prefers-reduced-motion: reduce) { .meal-mirror .sweat { animation: none; } }
 
-/* The way forward after too many sweets stays on screen */
-.stage [data-action="meal-retry"] { position: fixed; z-index: 20; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); }
 @media (max-width: 600px) and (orientation: portrait) { .meal-mirror svg { height: 70px; } .meal-mirror { gap: 2px; } .meal-mirror figcaption { line-height: 1.1; } }
 @media (max-width: 600px) and (orientation: portrait) { .stage[data-scene="pe"]:not(:has([data-pe-mode="playing"], [data-pe-mode="practice"])) .art { height: calc(100% - 290px); } }
 @media (max-width: 600px) and (orientation: portrait) { .stage[data-scene="pe"]:has([data-pe-mode="playing"], [data-pe-mode="practice"]) .art { height: calc(100% - 196px); } }
@@ -229,3 +227,7 @@ html[lang="zh-CN"] body[data-replay]::after { content: "🔁 重玩 · 星星不
 
 /* The classroom wall now has pictures, so the instruction gets its own card */
 .stage .quiz-meta .quiz-guidance { background: #fff9e7f0; border-radius: 12px; padding: 4px 12px; }
+/* On phones the replay badge is just the icon, so it does not cover the page title */
+@media (max-width: 600px) { body[data-replay]::after { content: "🔁" !important; left: auto !important; right: 76px; translate: none !important; top: 10px; } }
+/* Tall phones: the dining room fills the screen, so Mum and Dad are not cut in half */
+@media (max-width: 600px) and (orientation: portrait) { .stage[data-scene^="breakfast"] .art { height: auto; } }
